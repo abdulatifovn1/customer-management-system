@@ -1,0 +1,296 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum Gender {
+    male
+    female
+    other
+}
+
+enum Status {
+    active
+    inactive
+    frozen
+    deleted
+}
+
+enum WeekDay {
+    monday
+    tuesday
+    wednesday
+    thursday
+    friday
+    saturday
+    sunday
+}
+
+enum EnrollmentStatus {
+    active
+    trial
+    frozen
+    left
+    left_after_trial
+    completed
+    removed
+}
+
+enum Role {
+    superadmin
+    center_owner
+    branch_admin
+    admin
+    teacher
+    student
+}
+
+model Center {
+    id          Int     @id @default(autoincrement())
+    name        String  @unique
+    description String?
+    logo        String?
+    phone       String?
+
+    status     Status    @default(active)
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime?
+
+    branches        Branch[]
+    rooms           Room[]
+    courses         Course[]
+    teacherProfiles TeacherProfile[]
+    teacherGroups   TeacherGroup[]
+    groups          Group[]
+    studentProfiles StudentProfile[]
+    studentGroups   StudentGroup[]
+
+    @@map("centers")
+}
+
+model Branch {
+    id        Int    @id @default(autoincrement())
+    center_id Int
+    name      String
+    phone     String
+    address   String
+
+    status     Status    @default(active)
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime?
+
+    center          Center           @relation(fields: [center_id], references: [id])
+    rooms           Room[]
+    teacherProfiles TeacherProfile[]
+    teacherGroups   TeacherGroup[]
+    groups          Group[]
+    studentProfiles StudentProfile[]
+    studentGroups   StudentGroup[]
+
+    @@unique([name, center_id])
+    @@unique([phone, center_id])
+    @@map("branches")
+}
+
+model User {
+    id                   Int       @id @default(autoincrement())
+    login_id             Int       @unique
+    role                 Role
+    center_id            Int?
+    branch_id            Int?
+    fullname             String
+    phone                String
+    email                String?
+    photo                String?
+    telegram             String?
+    password_hash        String
+    must_change_password Boolean   @default(true)
+    token_version        Int       @default(0)
+    last_login_at        DateTime?
+
+    status     Status    @default(active)
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime?
+
+    @@unique([id, center_id])
+    @@unique([phone, center_id])
+    @@map("users")
+}
+
+model Room {
+    id        Int    @id @default(autoincrement())
+    center_id Int
+    branch_id Int
+    name      String
+    capacity  Int
+
+    status     Status    @default(active)
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime?
+
+    center Center  @relation(fields: [center_id], references: [id])
+    branch Branch  @relation(fields: [branch_id], references: [id])
+    groups Group[]
+
+    @@unique([branch_id, name])
+    @@map("rooms")
+}
+
+model Course {
+    id             Int     @id @default(autoincrement())
+    center_id      Int
+    name           String
+    duration_min   Int
+    duration_month Int
+    price          Decimal
+    description    String
+
+    status     Status    @default(active)
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime?
+
+    center Center  @relation(fields: [center_id], references: [id])
+    groups Group[]
+
+    @@unique([name, center_id])
+    @@map("courses")
+}
+
+model TeacherProfile {
+    id           Int      @id @default(autoincrement())
+    user_id      Int      @unique
+    center_id    Int
+    branch_id    Int
+    fullname     String
+    phone        String
+    email        String?
+    birth_date   DateTime
+    gender       Gender
+    photo        String?
+    coin_balance Int      @default(0)
+
+    status     Status    @default(active)
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime?
+
+    center Center @relation(fields: [center_id], references: [id])
+    branch Branch @relation(fields: [branch_id], references: [id])
+
+    @@unique([phone, branch_id])
+    @@map("teachers_profile")
+}
+
+model TeacherGroup {
+    id         Int     @id @default(autoincrement())
+    center_id  Int
+    branch_id  Int
+    teacher_id Int
+    group_id   Int
+    is_primary Boolean
+
+    status     Status    @default(active)
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime?
+
+    center Center @relation(fields: [center_id], references: [id])
+    branch Branch @relation(fields: [branch_id], references: [id])
+    group  Group  @relation(fields: [group_id], references: [id])
+
+    @@unique([teacher_id, group_id])
+    @@map("teachers_group")
+}
+
+model Group {
+    id           Int       @id @default(autoincrement())
+    center_id    Int
+    branch_id    Int
+    course_id    Int
+    name         String
+    room_id      Int
+    lesson_days  WeekDay[]
+    start_time   String
+    duration_min Int
+    start_date   DateTime
+
+    status     Status    @default(active)
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime?
+
+    center        Center         @relation(fields: [center_id], references: [id])
+    branch        Branch         @relation(fields: [branch_id], references: [id])
+    course        Course         @relation(fields: [course_id], references: [id])
+    room          Room           @relation(fields: [room_id], references: [id])
+    teacherGroups TeacherGroup[]
+    studentGroups StudentGroup[]
+
+    @@unique([id, branch_id])
+    @@unique([name, branch_id])
+    @@map("groups")
+}
+
+model StudentProfile {
+    id           Int      @id @default(autoincrement())
+    user_id      Int      @unique
+    center_id    Int
+    branch_id    Int
+    fullname     String
+    phone        String
+    email        String?
+    birth_date   DateTime
+    gender       Gender
+    address      String?
+    telegram     String?
+    photo        String?
+    coin_balance Int      @default(0)
+
+    status     Status    @default(active)
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+
+    center Center @relation(fields: [center_id], references: [id])
+    branch Branch @relation(fields: [branch_id], references: [id])
+
+    @@unique([phone, branch_id])
+    @@unique([id, branch_id])
+    @@map("students_profile")
+}
+
+model StudentGroup {
+    id         Int @id @default(autoincrement())
+    center_id  Int
+    branch_id  Int
+    student_id Int
+    group_id   Int
+
+    enrollment_status EnrollmentStatus @default(active)
+    joined_at         DateTime
+    left_at           DateTime?
+    frozen_from       DateTime?
+    frozen_until      DateTime?
+    frozen_reason     String?
+    discount_percent  Decimal?
+
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime?
+
+    center Center @relation(fields: [center_id], references: [id])
+    branch Branch @relation(fields: [branch_id], references: [id])
+    group  Group  @relation(fields: [group_id], references: [id])
+
+    @@unique([student_id, group_id])
+    @@map("students_group")
+}
+    
