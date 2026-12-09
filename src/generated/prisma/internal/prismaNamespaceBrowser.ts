@@ -54,6 +54,7 @@ export const ModelName = {
   Center: 'Center',
   Branch: 'Branch',
   User: 'User',
+  AdminProfile: 'AdminProfile',
   Room: 'Room',
   Course: 'Course',
   TeacherProfile: 'TeacherProfile',
@@ -115,13 +116,7 @@ export const UserScalarFieldEnum = {
   role: 'role',
   center_id: 'center_id',
   branch_id: 'branch_id',
-  fullname: 'fullname',
-  phone: 'phone',
-  email: 'email',
-  photo: 'photo',
-  telegram: 'telegram',
   password_hash: 'password_hash',
-  must_change_password: 'must_change_password',
   token_version: 'token_version',
   last_login_at: 'last_login_at',
   status: 'status',
@@ -131,6 +126,27 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const AdminProfileScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  center_id: 'center_id',
+  branch_id: 'branch_id',
+  fullname: 'fullname',
+  phone: 'phone',
+  email: 'email',
+  photo: 'photo',
+  telegram: 'telegram',
+  birth_date: 'birth_date',
+  gender: 'gender',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
+  deleted_at: 'deleted_at'
+} as const
+
+export type AdminProfileScalarFieldEnum = (typeof AdminProfileScalarFieldEnum)[keyof typeof AdminProfileScalarFieldEnum]
 
 
 export const RoomScalarFieldEnum = {
@@ -238,7 +254,8 @@ export const StudentProfileScalarFieldEnum = {
   coin_balance: 'coin_balance',
   status: 'status',
   created_at: 'created_at',
-  updated_at: 'updated_at'
+  updated_at: 'updated_at',
+  deleted_at: 'deleted_at'
 } as const
 
 export type StudentProfileScalarFieldEnum = (typeof StudentProfileScalarFieldEnum)[keyof typeof StudentProfileScalarFieldEnum]

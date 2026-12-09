@@ -59,6 +59,7 @@ export type StudentProfileMinAggregateOutputType = {
   status: $Enums.Status | null
   created_at: Date | null
   updated_at: Date | null
+  deleted_at: Date | null
 }
 
 export type StudentProfileMaxAggregateOutputType = {
@@ -78,6 +79,7 @@ export type StudentProfileMaxAggregateOutputType = {
   status: $Enums.Status | null
   created_at: Date | null
   updated_at: Date | null
+  deleted_at: Date | null
 }
 
 export type StudentProfileCountAggregateOutputType = {
@@ -97,6 +99,7 @@ export type StudentProfileCountAggregateOutputType = {
   status: number
   created_at: number
   updated_at: number
+  deleted_at: number
   _all: number
 }
 
@@ -134,6 +137,7 @@ export type StudentProfileMinAggregateInputType = {
   status?: true
   created_at?: true
   updated_at?: true
+  deleted_at?: true
 }
 
 export type StudentProfileMaxAggregateInputType = {
@@ -153,6 +157,7 @@ export type StudentProfileMaxAggregateInputType = {
   status?: true
   created_at?: true
   updated_at?: true
+  deleted_at?: true
 }
 
 export type StudentProfileCountAggregateInputType = {
@@ -172,6 +177,7 @@ export type StudentProfileCountAggregateInputType = {
   status?: true
   created_at?: true
   updated_at?: true
+  deleted_at?: true
   _all?: true
 }
 
@@ -278,6 +284,7 @@ export type StudentProfileGroupByOutputType = {
   status: $Enums.Status
   created_at: Date
   updated_at: Date
+  deleted_at: Date | null
   _count: StudentProfileCountAggregateOutputType | null
   _avg: StudentProfileAvgAggregateOutputType | null
   _sum: StudentProfileSumAggregateOutputType | null
@@ -320,8 +327,10 @@ export type StudentProfileWhereInput = {
   status?: Prisma.EnumStatusFilter<"StudentProfile"> | $Enums.Status
   created_at?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableFilter<"StudentProfile"> | Date | string | null
   center?: Prisma.XOR<Prisma.CenterScalarRelationFilter, Prisma.CenterWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type StudentProfileOrderByWithRelationInput = {
@@ -341,8 +350,10 @@ export type StudentProfileOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   center?: Prisma.CenterOrderByWithRelationInput
   branch?: Prisma.BranchOrderByWithRelationInput
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type StudentProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -367,8 +378,10 @@ export type StudentProfileWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumStatusFilter<"StudentProfile"> | $Enums.Status
   created_at?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableFilter<"StudentProfile"> | Date | string | null
   center?: Prisma.XOR<Prisma.CenterScalarRelationFilter, Prisma.CenterWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "user_id" | "phone_branch_id" | "id_branch_id">
 
 export type StudentProfileOrderByWithAggregationInput = {
@@ -388,6 +401,7 @@ export type StudentProfileOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.StudentProfileCountOrderByAggregateInput
   _avg?: Prisma.StudentProfileAvgOrderByAggregateInput
   _max?: Prisma.StudentProfileMaxOrderByAggregateInput
@@ -415,10 +429,10 @@ export type StudentProfileScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumStatusWithAggregatesFilter<"StudentProfile"> | $Enums.Status
   created_at?: Prisma.DateTimeWithAggregatesFilter<"StudentProfile"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"StudentProfile"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"StudentProfile"> | Date | string | null
 }
 
 export type StudentProfileCreateInput = {
-  user_id: number
   fullname: string
   phone: string
   email?: string | null
@@ -431,8 +445,10 @@ export type StudentProfileCreateInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  deleted_at?: Date | string | null
   center: Prisma.CenterCreateNestedOneWithoutStudentProfilesInput
   branch: Prisma.BranchCreateNestedOneWithoutStudentProfilesInput
+  user: Prisma.UserCreateNestedOneWithoutStudentProfileInput
 }
 
 export type StudentProfileUncheckedCreateInput = {
@@ -452,10 +468,10 @@ export type StudentProfileUncheckedCreateInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type StudentProfileUpdateInput = {
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -468,8 +484,10 @@ export type StudentProfileUpdateInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   center?: Prisma.CenterUpdateOneRequiredWithoutStudentProfilesNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutStudentProfilesNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentProfileNestedInput
 }
 
 export type StudentProfileUncheckedUpdateInput = {
@@ -489,6 +507,7 @@ export type StudentProfileUncheckedUpdateInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type StudentProfileCreateManyInput = {
@@ -508,10 +527,10 @@ export type StudentProfileCreateManyInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type StudentProfileUpdateManyMutationInput = {
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -524,6 +543,7 @@ export type StudentProfileUpdateManyMutationInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type StudentProfileUncheckedUpdateManyInput = {
@@ -543,6 +563,7 @@ export type StudentProfileUncheckedUpdateManyInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type StudentProfileListRelationFilter = {
@@ -553,6 +574,11 @@ export type StudentProfileListRelationFilter = {
 
 export type StudentProfileOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type StudentProfileNullableScalarRelationFilter = {
+  is?: Prisma.StudentProfileWhereInput | null
+  isNot?: Prisma.StudentProfileWhereInput | null
 }
 
 export type StudentProfilePhoneBranch_idCompoundUniqueInput = {
@@ -582,6 +608,7 @@ export type StudentProfileCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
 export type StudentProfileAvgOrderByAggregateInput = {
@@ -609,6 +636,7 @@ export type StudentProfileMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
 export type StudentProfileMinOrderByAggregateInput = {
@@ -628,6 +656,7 @@ export type StudentProfileMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
 export type StudentProfileSumOrderByAggregateInput = {
@@ -722,8 +751,39 @@ export type StudentProfileUncheckedUpdateManyWithoutBranchNestedInput = {
   deleteMany?: Prisma.StudentProfileScalarWhereInput | Prisma.StudentProfileScalarWhereInput[]
 }
 
+export type StudentProfileCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.StudentProfileCreateWithoutUserInput, Prisma.StudentProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.StudentProfileCreateOrConnectWithoutUserInput
+  connect?: Prisma.StudentProfileWhereUniqueInput
+}
+
+export type StudentProfileUncheckedCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.StudentProfileCreateWithoutUserInput, Prisma.StudentProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.StudentProfileCreateOrConnectWithoutUserInput
+  connect?: Prisma.StudentProfileWhereUniqueInput
+}
+
+export type StudentProfileUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentProfileCreateWithoutUserInput, Prisma.StudentProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.StudentProfileCreateOrConnectWithoutUserInput
+  upsert?: Prisma.StudentProfileUpsertWithoutUserInput
+  disconnect?: Prisma.StudentProfileWhereInput | boolean
+  delete?: Prisma.StudentProfileWhereInput | boolean
+  connect?: Prisma.StudentProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentProfileUpdateToOneWithWhereWithoutUserInput, Prisma.StudentProfileUpdateWithoutUserInput>, Prisma.StudentProfileUncheckedUpdateWithoutUserInput>
+}
+
+export type StudentProfileUncheckedUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentProfileCreateWithoutUserInput, Prisma.StudentProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.StudentProfileCreateOrConnectWithoutUserInput
+  upsert?: Prisma.StudentProfileUpsertWithoutUserInput
+  disconnect?: Prisma.StudentProfileWhereInput | boolean
+  delete?: Prisma.StudentProfileWhereInput | boolean
+  connect?: Prisma.StudentProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentProfileUpdateToOneWithWhereWithoutUserInput, Prisma.StudentProfileUpdateWithoutUserInput>, Prisma.StudentProfileUncheckedUpdateWithoutUserInput>
+}
+
 export type StudentProfileCreateWithoutCenterInput = {
-  user_id: number
   fullname: string
   phone: string
   email?: string | null
@@ -736,7 +796,9 @@ export type StudentProfileCreateWithoutCenterInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  deleted_at?: Date | string | null
   branch: Prisma.BranchCreateNestedOneWithoutStudentProfilesInput
+  user: Prisma.UserCreateNestedOneWithoutStudentProfileInput
 }
 
 export type StudentProfileUncheckedCreateWithoutCenterInput = {
@@ -755,6 +817,7 @@ export type StudentProfileUncheckedCreateWithoutCenterInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type StudentProfileCreateOrConnectWithoutCenterInput = {
@@ -803,10 +866,10 @@ export type StudentProfileScalarWhereInput = {
   status?: Prisma.EnumStatusFilter<"StudentProfile"> | $Enums.Status
   created_at?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableFilter<"StudentProfile"> | Date | string | null
 }
 
 export type StudentProfileCreateWithoutBranchInput = {
-  user_id: number
   fullname: string
   phone: string
   email?: string | null
@@ -819,7 +882,9 @@ export type StudentProfileCreateWithoutBranchInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  deleted_at?: Date | string | null
   center: Prisma.CenterCreateNestedOneWithoutStudentProfilesInput
+  user: Prisma.UserCreateNestedOneWithoutStudentProfileInput
 }
 
 export type StudentProfileUncheckedCreateWithoutBranchInput = {
@@ -838,6 +903,7 @@ export type StudentProfileUncheckedCreateWithoutBranchInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type StudentProfileCreateOrConnectWithoutBranchInput = {
@@ -866,6 +932,96 @@ export type StudentProfileUpdateManyWithWhereWithoutBranchInput = {
   data: Prisma.XOR<Prisma.StudentProfileUpdateManyMutationInput, Prisma.StudentProfileUncheckedUpdateManyWithoutBranchInput>
 }
 
+export type StudentProfileCreateWithoutUserInput = {
+  fullname: string
+  phone: string
+  email?: string | null
+  birth_date: Date | string
+  gender: $Enums.Gender
+  address?: string | null
+  telegram?: string | null
+  photo?: string | null
+  coin_balance?: number
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center: Prisma.CenterCreateNestedOneWithoutStudentProfilesInput
+  branch: Prisma.BranchCreateNestedOneWithoutStudentProfilesInput
+}
+
+export type StudentProfileUncheckedCreateWithoutUserInput = {
+  id?: number
+  center_id: number
+  branch_id: number
+  fullname: string
+  phone: string
+  email?: string | null
+  birth_date: Date | string
+  gender: $Enums.Gender
+  address?: string | null
+  telegram?: string | null
+  photo?: string | null
+  coin_balance?: number
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+}
+
+export type StudentProfileCreateOrConnectWithoutUserInput = {
+  where: Prisma.StudentProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentProfileCreateWithoutUserInput, Prisma.StudentProfileUncheckedCreateWithoutUserInput>
+}
+
+export type StudentProfileUpsertWithoutUserInput = {
+  update: Prisma.XOR<Prisma.StudentProfileUpdateWithoutUserInput, Prisma.StudentProfileUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.StudentProfileCreateWithoutUserInput, Prisma.StudentProfileUncheckedCreateWithoutUserInput>
+  where?: Prisma.StudentProfileWhereInput
+}
+
+export type StudentProfileUpdateToOneWithWhereWithoutUserInput = {
+  where?: Prisma.StudentProfileWhereInput
+  data: Prisma.XOR<Prisma.StudentProfileUpdateWithoutUserInput, Prisma.StudentProfileUncheckedUpdateWithoutUserInput>
+}
+
+export type StudentProfileUpdateWithoutUserInput = {
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coin_balance?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneRequiredWithoutStudentProfilesNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutStudentProfilesNestedInput
+}
+
+export type StudentProfileUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  branch_id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coin_balance?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
 export type StudentProfileCreateManyCenterInput = {
   id?: number
   user_id: number
@@ -882,10 +1038,10 @@ export type StudentProfileCreateManyCenterInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type StudentProfileUpdateWithoutCenterInput = {
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -898,7 +1054,9 @@ export type StudentProfileUpdateWithoutCenterInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   branch?: Prisma.BranchUpdateOneRequiredWithoutStudentProfilesNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentProfileNestedInput
 }
 
 export type StudentProfileUncheckedUpdateWithoutCenterInput = {
@@ -917,6 +1075,7 @@ export type StudentProfileUncheckedUpdateWithoutCenterInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type StudentProfileUncheckedUpdateManyWithoutCenterInput = {
@@ -935,6 +1094,7 @@ export type StudentProfileUncheckedUpdateManyWithoutCenterInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type StudentProfileCreateManyBranchInput = {
@@ -953,10 +1113,10 @@ export type StudentProfileCreateManyBranchInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type StudentProfileUpdateWithoutBranchInput = {
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -969,7 +1129,9 @@ export type StudentProfileUpdateWithoutBranchInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   center?: Prisma.CenterUpdateOneRequiredWithoutStudentProfilesNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentProfileNestedInput
 }
 
 export type StudentProfileUncheckedUpdateWithoutBranchInput = {
@@ -988,6 +1150,7 @@ export type StudentProfileUncheckedUpdateWithoutBranchInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type StudentProfileUncheckedUpdateManyWithoutBranchInput = {
@@ -1006,6 +1169,7 @@ export type StudentProfileUncheckedUpdateManyWithoutBranchInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -1027,8 +1191,10 @@ export type StudentProfileSelect<ExtArgs extends runtime.Types.Extensions.Intern
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
+  deleted_at?: boolean
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["studentProfile"]>
 
 export type StudentProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1048,8 +1214,10 @@ export type StudentProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
+  deleted_at?: boolean
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["studentProfile"]>
 
 export type StudentProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1069,8 +1237,10 @@ export type StudentProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
+  deleted_at?: boolean
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["studentProfile"]>
 
 export type StudentProfileSelectScalar = {
@@ -1090,20 +1260,24 @@ export type StudentProfileSelectScalar = {
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
+  deleted_at?: boolean
 }
 
-export type StudentProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "center_id" | "branch_id" | "fullname" | "phone" | "email" | "birth_date" | "gender" | "address" | "telegram" | "photo" | "coin_balance" | "status" | "created_at" | "updated_at", ExtArgs["result"]["studentProfile"]>
+export type StudentProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "center_id" | "branch_id" | "fullname" | "phone" | "email" | "birth_date" | "gender" | "address" | "telegram" | "photo" | "coin_balance" | "status" | "created_at" | "updated_at" | "deleted_at", ExtArgs["result"]["studentProfile"]>
 export type StudentProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type StudentProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type StudentProfileIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $StudentProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1111,6 +1285,7 @@ export type $StudentProfilePayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     center: Prisma.$CenterPayload<ExtArgs>
     branch: Prisma.$BranchPayload<ExtArgs>
+    user: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1129,6 +1304,7 @@ export type $StudentProfilePayload<ExtArgs extends runtime.Types.Extensions.Inte
     status: $Enums.Status
     created_at: Date
     updated_at: Date
+    deleted_at: Date | null
   }, ExtArgs["result"]["studentProfile"]>
   composites: {}
 }
@@ -1525,6 +1701,7 @@ export interface Prisma__StudentProfileClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   center<T extends Prisma.CenterDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CenterDefaultArgs<ExtArgs>>): Prisma.Prisma__CenterClient<runtime.Types.Result.GetResult<Prisma.$CenterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1570,6 +1747,7 @@ export interface StudentProfileFieldRefs {
   readonly status: Prisma.FieldRef<"StudentProfile", 'Status'>
   readonly created_at: Prisma.FieldRef<"StudentProfile", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"StudentProfile", 'DateTime'>
+  readonly deleted_at: Prisma.FieldRef<"StudentProfile", 'DateTime'>
 }
     
 

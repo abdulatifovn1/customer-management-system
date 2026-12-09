@@ -8,6 +8,7 @@ export class PrismaService
   extends PrismaClient
   implements OnModuleInit, OnModuleDestroy
 {
+  private readonly logger = new Logger(PrismaService.name)
   constructor() {
     const adapter = new PrismaPg({
       connectionString: process.env.DATABASE_URL as string,
@@ -16,12 +17,12 @@ export class PrismaService
   }
 
   async onModuleInit() {
-    Logger.log("DATABASE connected")
+    this.logger.log("✅ Database connected!")
     await this.$connect();
   }
 
   async onModuleDestroy() {
-    Logger.log("DATABASE DISCONNECTED!")
+    this.logger.log("❌ Database disconnected!")
     await this.$disconnect();
   }
 }

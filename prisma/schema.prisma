@@ -69,6 +69,8 @@ model Center {
     groups          Group[]
     studentProfiles StudentProfile[]
     studentGroups   StudentGroup[]
+    adminProfiles   AdminProfile[]
+    users           User[]
 
     @@map("centers")
 }
@@ -92,6 +94,8 @@ model Branch {
     groups          Group[]
     studentProfiles StudentProfile[]
     studentGroups   StudentGroup[]
+    adminProfiles   AdminProfile[]
+    users           User[]
 
     @@unique([name, center_id])
     @@unique([phone, center_id])
@@ -99,29 +103,56 @@ model Branch {
 }
 
 model User {
-    id                   Int       @id @default(autoincrement())
-    login_id             Int       @unique
-    role                 Role
-    center_id            Int?
-    branch_id            Int?
-    fullname             String
-    phone                String
-    email                String?
-    photo                String?
-    telegram             String?
-    password_hash        String
-    must_change_password Boolean   @default(true)
-    token_version        Int       @default(0)
-    last_login_at        DateTime?
+    id            Int       @id @default(autoincrement())
+    login_id      Int       @unique
+    role          Role
+    center_id     Int?
+    branch_id     Int?
+    password_hash String
+    token_version Int       @default(0)
+    last_login_at DateTime?
 
     status     Status    @default(active)
     created_at DateTime  @default(now())
     updated_at DateTime  @updatedAt
     deleted_at DateTime?
 
+    center Center? @relation(fields: [center_id], references: [id])
+    branch Branch? @relation(fields: [branch_id], references: [id])
+
+    adminProfile   AdminProfile?
+    teacherProfile TeacherProfile?
+    studentProfile StudentProfile?
+    studentGroups  StudentGroup[]
+    teacherGroups  TeacherGroup[]
+
     @@unique([id, center_id])
-    @@unique([phone, center_id])
     @@map("users")
+}
+
+model AdminProfile {
+    id         Int      @id @default(autoincrement())
+    user_id    Int      @unique
+    center_id  Int?
+    branch_id  Int?
+    fullname   String
+    phone      String
+    email      String?
+    photo      String?
+    telegram   String?
+    birth_date DateTime @db.Date
+    gender     Gender
+
+    status     Status    @default(active)
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime?
+
+    user   User    @relation(fields: [user_id], references: [id])
+    center Center? @relation(fields: [center_id], references: [id])
+    branch Branch? @relation(fields: [branch_id], references: [id])
+
+    @@map("admins_profile")
 }
 
 model Room {
@@ -173,7 +204,7 @@ model TeacherProfile {
     fullname     String
     phone        String
     email        String?
-    birth_date   DateTime
+    birth_date   DateTime @db.Date
     gender       Gender
     photo        String?
     coin_balance Int      @default(0)
@@ -185,6 +216,7 @@ model TeacherProfile {
 
     center Center @relation(fields: [center_id], references: [id])
     branch Branch @relation(fields: [branch_id], references: [id])
+    user   User   @relation(fields: [user_id], references: [id])
 
     @@unique([phone, branch_id])
     @@map("teachers_profile")
@@ -206,6 +238,7 @@ model TeacherGroup {
     center Center @relation(fields: [center_id], references: [id])
     branch Branch @relation(fields: [branch_id], references: [id])
     group  Group  @relation(fields: [group_id], references: [id])
+    user   User   @relation(fields: [teacher_id], references: [id])
 
     @@unique([teacher_id, group_id])
     @@map("teachers_group")
@@ -221,7 +254,7 @@ model Group {
     lesson_days  WeekDay[]
     start_time   String
     duration_min Int
-    start_date   DateTime
+    start_date   DateTime  @db.Date
 
     status     Status    @default(active)
     created_at DateTime  @default(now())
@@ -248,7 +281,7 @@ model StudentProfile {
     fullname     String
     phone        String
     email        String?
-    birth_date   DateTime
+    birth_date   DateTime @db.Date
     gender       Gender
     address      String?
     telegram     String?
@@ -258,9 +291,11 @@ model StudentProfile {
     status     Status    @default(active)
     created_at DateTime  @default(now())
     updated_at DateTime  @updatedAt
+    deleted_at DateTime?
 
     center Center @relation(fields: [center_id], references: [id])
     branch Branch @relation(fields: [branch_id], references: [id])
+    user   User   @relation(fields: [user_id], references: [id])
 
     @@unique([phone, branch_id])
     @@unique([id, branch_id])
@@ -275,7 +310,7 @@ model StudentGroup {
     group_id   Int
 
     enrollment_status EnrollmentStatus @default(active)
-    joined_at         DateTime
+    joined_at         DateTime         @db.Date
     left_at           DateTime?
     frozen_from       DateTime?
     frozen_until      DateTime?
@@ -289,8 +324,8 @@ model StudentGroup {
     center Center @relation(fields: [center_id], references: [id])
     branch Branch @relation(fields: [branch_id], references: [id])
     group  Group  @relation(fields: [group_id], references: [id])
+    user   User   @relation(fields: [student_id], references: [id])
 
     @@unique([student_id, group_id])
     @@map("students_group")
 }
-    

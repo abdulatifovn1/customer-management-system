@@ -48,13 +48,7 @@ export type UserMinAggregateOutputType = {
   role: $Enums.Role | null
   center_id: number | null
   branch_id: number | null
-  fullname: string | null
-  phone: string | null
-  email: string | null
-  photo: string | null
-  telegram: string | null
   password_hash: string | null
-  must_change_password: boolean | null
   token_version: number | null
   last_login_at: Date | null
   status: $Enums.Status | null
@@ -69,13 +63,7 @@ export type UserMaxAggregateOutputType = {
   role: $Enums.Role | null
   center_id: number | null
   branch_id: number | null
-  fullname: string | null
-  phone: string | null
-  email: string | null
-  photo: string | null
-  telegram: string | null
   password_hash: string | null
-  must_change_password: boolean | null
   token_version: number | null
   last_login_at: Date | null
   status: $Enums.Status | null
@@ -90,13 +78,7 @@ export type UserCountAggregateOutputType = {
   role: number
   center_id: number
   branch_id: number
-  fullname: number
-  phone: number
-  email: number
-  photo: number
-  telegram: number
   password_hash: number
-  must_change_password: number
   token_version: number
   last_login_at: number
   status: number
@@ -129,13 +111,7 @@ export type UserMinAggregateInputType = {
   role?: true
   center_id?: true
   branch_id?: true
-  fullname?: true
-  phone?: true
-  email?: true
-  photo?: true
-  telegram?: true
   password_hash?: true
-  must_change_password?: true
   token_version?: true
   last_login_at?: true
   status?: true
@@ -150,13 +126,7 @@ export type UserMaxAggregateInputType = {
   role?: true
   center_id?: true
   branch_id?: true
-  fullname?: true
-  phone?: true
-  email?: true
-  photo?: true
-  telegram?: true
   password_hash?: true
-  must_change_password?: true
   token_version?: true
   last_login_at?: true
   status?: true
@@ -171,13 +141,7 @@ export type UserCountAggregateInputType = {
   role?: true
   center_id?: true
   branch_id?: true
-  fullname?: true
-  phone?: true
-  email?: true
-  photo?: true
-  telegram?: true
   password_hash?: true
-  must_change_password?: true
   token_version?: true
   last_login_at?: true
   status?: true
@@ -279,13 +243,7 @@ export type UserGroupByOutputType = {
   role: $Enums.Role
   center_id: number | null
   branch_id: number | null
-  fullname: string
-  phone: string
-  email: string | null
-  photo: string | null
-  telegram: string | null
   password_hash: string
-  must_change_password: boolean
   token_version: number
   last_login_at: Date | null
   status: $Enums.Status
@@ -323,19 +281,20 @@ export type UserWhereInput = {
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   center_id?: Prisma.IntNullableFilter<"User"> | number | null
   branch_id?: Prisma.IntNullableFilter<"User"> | number | null
-  fullname?: Prisma.StringFilter<"User"> | string
-  phone?: Prisma.StringFilter<"User"> | string
-  email?: Prisma.StringNullableFilter<"User"> | string | null
-  photo?: Prisma.StringNullableFilter<"User"> | string | null
-  telegram?: Prisma.StringNullableFilter<"User"> | string | null
   password_hash?: Prisma.StringFilter<"User"> | string
-  must_change_password?: Prisma.BoolFilter<"User"> | boolean
   token_version?: Prisma.IntFilter<"User"> | number
   last_login_at?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   status?: Prisma.EnumStatusFilter<"User"> | $Enums.Status
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  center?: Prisma.XOR<Prisma.CenterNullableScalarRelationFilter, Prisma.CenterWhereInput> | null
+  branch?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
+  adminProfile?: Prisma.XOR<Prisma.AdminProfileNullableScalarRelationFilter, Prisma.AdminProfileWhereInput> | null
+  teacherProfile?: Prisma.XOR<Prisma.TeacherProfileNullableScalarRelationFilter, Prisma.TeacherProfileWhereInput> | null
+  studentProfile?: Prisma.XOR<Prisma.StudentProfileNullableScalarRelationFilter, Prisma.StudentProfileWhereInput> | null
+  studentGroups?: Prisma.StudentGroupListRelationFilter
+  teacherGroups?: Prisma.TeacherGroupListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -344,46 +303,47 @@ export type UserOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   center_id?: Prisma.SortOrderInput | Prisma.SortOrder
   branch_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  fullname?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  email?: Prisma.SortOrderInput | Prisma.SortOrder
-  photo?: Prisma.SortOrderInput | Prisma.SortOrder
-  telegram?: Prisma.SortOrderInput | Prisma.SortOrder
   password_hash?: Prisma.SortOrder
-  must_change_password?: Prisma.SortOrder
   token_version?: Prisma.SortOrder
   last_login_at?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  center?: Prisma.CenterOrderByWithRelationInput
+  branch?: Prisma.BranchOrderByWithRelationInput
+  adminProfile?: Prisma.AdminProfileOrderByWithRelationInput
+  teacherProfile?: Prisma.TeacherProfileOrderByWithRelationInput
+  studentProfile?: Prisma.StudentProfileOrderByWithRelationInput
+  studentGroups?: Prisma.StudentGroupOrderByRelationAggregateInput
+  teacherGroups?: Prisma.TeacherGroupOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   login_id?: number
   id_center_id?: Prisma.UserIdCenter_idCompoundUniqueInput
-  phone_center_id?: Prisma.UserPhoneCenter_idCompoundUniqueInput
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   center_id?: Prisma.IntNullableFilter<"User"> | number | null
   branch_id?: Prisma.IntNullableFilter<"User"> | number | null
-  fullname?: Prisma.StringFilter<"User"> | string
-  phone?: Prisma.StringFilter<"User"> | string
-  email?: Prisma.StringNullableFilter<"User"> | string | null
-  photo?: Prisma.StringNullableFilter<"User"> | string | null
-  telegram?: Prisma.StringNullableFilter<"User"> | string | null
   password_hash?: Prisma.StringFilter<"User"> | string
-  must_change_password?: Prisma.BoolFilter<"User"> | boolean
   token_version?: Prisma.IntFilter<"User"> | number
   last_login_at?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   status?: Prisma.EnumStatusFilter<"User"> | $Enums.Status
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
-}, "id" | "login_id" | "id_center_id" | "phone_center_id">
+  center?: Prisma.XOR<Prisma.CenterNullableScalarRelationFilter, Prisma.CenterWhereInput> | null
+  branch?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
+  adminProfile?: Prisma.XOR<Prisma.AdminProfileNullableScalarRelationFilter, Prisma.AdminProfileWhereInput> | null
+  teacherProfile?: Prisma.XOR<Prisma.TeacherProfileNullableScalarRelationFilter, Prisma.TeacherProfileWhereInput> | null
+  studentProfile?: Prisma.XOR<Prisma.StudentProfileNullableScalarRelationFilter, Prisma.StudentProfileWhereInput> | null
+  studentGroups?: Prisma.StudentGroupListRelationFilter
+  teacherGroups?: Prisma.TeacherGroupListRelationFilter
+}, "id" | "login_id" | "id_center_id">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -391,13 +351,7 @@ export type UserOrderByWithAggregationInput = {
   role?: Prisma.SortOrder
   center_id?: Prisma.SortOrderInput | Prisma.SortOrder
   branch_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  fullname?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  email?: Prisma.SortOrderInput | Prisma.SortOrder
-  photo?: Prisma.SortOrderInput | Prisma.SortOrder
-  telegram?: Prisma.SortOrderInput | Prisma.SortOrder
   password_hash?: Prisma.SortOrder
-  must_change_password?: Prisma.SortOrder
   token_version?: Prisma.SortOrder
   last_login_at?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -420,13 +374,7 @@ export type UserScalarWhereWithAggregatesInput = {
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   center_id?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
   branch_id?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
-  fullname?: Prisma.StringWithAggregatesFilter<"User"> | string
-  phone?: Prisma.StringWithAggregatesFilter<"User"> | string
-  email?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  photo?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  telegram?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   password_hash?: Prisma.StringWithAggregatesFilter<"User"> | string
-  must_change_password?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   token_version?: Prisma.IntWithAggregatesFilter<"User"> | number
   last_login_at?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   status?: Prisma.EnumStatusWithAggregatesFilter<"User"> | $Enums.Status
@@ -438,21 +386,20 @@ export type UserScalarWhereWithAggregatesInput = {
 export type UserCreateInput = {
   login_id: number
   role: $Enums.Role
-  center_id?: number | null
-  branch_id?: number | null
-  fullname: string
-  phone: string
-  email?: string | null
-  photo?: string | null
-  telegram?: string | null
   password_hash: string
-  must_change_password?: boolean
   token_version?: number
   last_login_at?: Date | string | null
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
+  center?: Prisma.CenterCreateNestedOneWithoutUsersInput
+  branch?: Prisma.BranchCreateNestedOneWithoutUsersInput
+  adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -461,39 +408,37 @@ export type UserUncheckedCreateInput = {
   role: $Enums.Role
   center_id?: number | null
   branch_id?: number | null
-  fullname: string
-  phone: string
-  email?: string | null
-  photo?: string | null
-  telegram?: string | null
   password_hash: string
-  must_change_password?: boolean
   token_version?: number
   last_login_at?: Date | string | null
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
   login_id?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  center_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  fullname?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
-  must_change_password?: Prisma.BoolFieldUpdateOperationsInput | boolean
   token_version?: Prisma.IntFieldUpdateOperationsInput | number
   last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneWithoutUsersNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutUsersNestedInput
+  adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -502,19 +447,18 @@ export type UserUncheckedUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   center_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  fullname?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
-  must_change_password?: Prisma.BoolFieldUpdateOperationsInput | boolean
   token_version?: Prisma.IntFieldUpdateOperationsInput | number
   last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -523,13 +467,7 @@ export type UserCreateManyInput = {
   role: $Enums.Role
   center_id?: number | null
   branch_id?: number | null
-  fullname: string
-  phone: string
-  email?: string | null
-  photo?: string | null
-  telegram?: string | null
   password_hash: string
-  must_change_password?: boolean
   token_version?: number
   last_login_at?: Date | string | null
   status?: $Enums.Status
@@ -541,15 +479,7 @@ export type UserCreateManyInput = {
 export type UserUpdateManyMutationInput = {
   login_id?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  center_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  fullname?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
-  must_change_password?: Prisma.BoolFieldUpdateOperationsInput | boolean
   token_version?: Prisma.IntFieldUpdateOperationsInput | number
   last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -564,13 +494,7 @@ export type UserUncheckedUpdateManyInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   center_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  fullname?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
-  must_change_password?: Prisma.BoolFieldUpdateOperationsInput | boolean
   token_version?: Prisma.IntFieldUpdateOperationsInput | number
   last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -579,13 +503,18 @@ export type UserUncheckedUpdateManyInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type UserIdCenter_idCompoundUniqueInput = {
-  id: number
-  center_id: number
+export type UserListRelationFilter = {
+  every?: Prisma.UserWhereInput
+  some?: Prisma.UserWhereInput
+  none?: Prisma.UserWhereInput
 }
 
-export type UserPhoneCenter_idCompoundUniqueInput = {
-  phone: string
+export type UserOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type UserIdCenter_idCompoundUniqueInput = {
+  id: number
   center_id: number
 }
 
@@ -595,13 +524,7 @@ export type UserCountOrderByAggregateInput = {
   role?: Prisma.SortOrder
   center_id?: Prisma.SortOrder
   branch_id?: Prisma.SortOrder
-  fullname?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  email?: Prisma.SortOrder
-  photo?: Prisma.SortOrder
-  telegram?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
-  must_change_password?: Prisma.SortOrder
   token_version?: Prisma.SortOrder
   last_login_at?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -624,13 +547,7 @@ export type UserMaxOrderByAggregateInput = {
   role?: Prisma.SortOrder
   center_id?: Prisma.SortOrder
   branch_id?: Prisma.SortOrder
-  fullname?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  email?: Prisma.SortOrder
-  photo?: Prisma.SortOrder
-  telegram?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
-  must_change_password?: Prisma.SortOrder
   token_version?: Prisma.SortOrder
   last_login_at?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -645,13 +562,7 @@ export type UserMinOrderByAggregateInput = {
   role?: Prisma.SortOrder
   center_id?: Prisma.SortOrder
   branch_id?: Prisma.SortOrder
-  fullname?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  email?: Prisma.SortOrder
-  photo?: Prisma.SortOrder
-  telegram?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
-  must_change_password?: Prisma.SortOrder
   token_version?: Prisma.SortOrder
   last_login_at?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -668,6 +579,95 @@ export type UserSumOrderByAggregateInput = {
   token_version?: Prisma.SortOrder
 }
 
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
+}
+
+export type UserCreateNestedManyWithoutCenterInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCenterInput, Prisma.UserUncheckedCreateWithoutCenterInput> | Prisma.UserCreateWithoutCenterInput[] | Prisma.UserUncheckedCreateWithoutCenterInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCenterInput | Prisma.UserCreateOrConnectWithoutCenterInput[]
+  createMany?: Prisma.UserCreateManyCenterInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUncheckedCreateNestedManyWithoutCenterInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCenterInput, Prisma.UserUncheckedCreateWithoutCenterInput> | Prisma.UserCreateWithoutCenterInput[] | Prisma.UserUncheckedCreateWithoutCenterInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCenterInput | Prisma.UserCreateOrConnectWithoutCenterInput[]
+  createMany?: Prisma.UserCreateManyCenterInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdateManyWithoutCenterNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCenterInput, Prisma.UserUncheckedCreateWithoutCenterInput> | Prisma.UserCreateWithoutCenterInput[] | Prisma.UserUncheckedCreateWithoutCenterInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCenterInput | Prisma.UserCreateOrConnectWithoutCenterInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutCenterInput | Prisma.UserUpsertWithWhereUniqueWithoutCenterInput[]
+  createMany?: Prisma.UserCreateManyCenterInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutCenterInput | Prisma.UserUpdateWithWhereUniqueWithoutCenterInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutCenterInput | Prisma.UserUpdateManyWithWhereWithoutCenterInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserUncheckedUpdateManyWithoutCenterNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCenterInput, Prisma.UserUncheckedCreateWithoutCenterInput> | Prisma.UserCreateWithoutCenterInput[] | Prisma.UserUncheckedCreateWithoutCenterInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCenterInput | Prisma.UserCreateOrConnectWithoutCenterInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutCenterInput | Prisma.UserUpsertWithWhereUniqueWithoutCenterInput[]
+  createMany?: Prisma.UserCreateManyCenterInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutCenterInput | Prisma.UserUpdateWithWhereUniqueWithoutCenterInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutCenterInput | Prisma.UserUpdateManyWithWhereWithoutCenterInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserCreateNestedManyWithoutBranchInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBranchInput, Prisma.UserUncheckedCreateWithoutBranchInput> | Prisma.UserCreateWithoutBranchInput[] | Prisma.UserUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBranchInput | Prisma.UserCreateOrConnectWithoutBranchInput[]
+  createMany?: Prisma.UserCreateManyBranchInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUncheckedCreateNestedManyWithoutBranchInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBranchInput, Prisma.UserUncheckedCreateWithoutBranchInput> | Prisma.UserCreateWithoutBranchInput[] | Prisma.UserUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBranchInput | Prisma.UserCreateOrConnectWithoutBranchInput[]
+  createMany?: Prisma.UserCreateManyBranchInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdateManyWithoutBranchNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBranchInput, Prisma.UserUncheckedCreateWithoutBranchInput> | Prisma.UserCreateWithoutBranchInput[] | Prisma.UserUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBranchInput | Prisma.UserCreateOrConnectWithoutBranchInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutBranchInput | Prisma.UserUpsertWithWhereUniqueWithoutBranchInput[]
+  createMany?: Prisma.UserCreateManyBranchInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutBranchInput | Prisma.UserUpdateWithWhereUniqueWithoutBranchInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutBranchInput | Prisma.UserUpdateManyWithWhereWithoutBranchInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserUncheckedUpdateManyWithoutBranchNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBranchInput, Prisma.UserUncheckedCreateWithoutBranchInput> | Prisma.UserCreateWithoutBranchInput[] | Prisma.UserUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBranchInput | Prisma.UserCreateOrConnectWithoutBranchInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutBranchInput | Prisma.UserUpsertWithWhereUniqueWithoutBranchInput[]
+  createMany?: Prisma.UserCreateManyBranchInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutBranchInput | Prisma.UserUpdateWithWhereUniqueWithoutBranchInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutBranchInput | Prisma.UserUpdateManyWithWhereWithoutBranchInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
 export type EnumRoleFieldUpdateOperationsInput = {
   set?: $Enums.Role
 }
@@ -680,10 +680,838 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
+export type UserCreateNestedOneWithoutAdminProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAdminProfileInput, Prisma.UserUncheckedCreateWithoutAdminProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAdminProfileInput
+  connect?: Prisma.UserWhereUniqueInput
 }
 
+export type UserUpdateOneRequiredWithoutAdminProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAdminProfileInput, Prisma.UserUncheckedCreateWithoutAdminProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAdminProfileInput
+  upsert?: Prisma.UserUpsertWithoutAdminProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAdminProfileInput, Prisma.UserUpdateWithoutAdminProfileInput>, Prisma.UserUncheckedUpdateWithoutAdminProfileInput>
+}
+
+export type UserCreateNestedOneWithoutTeacherProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeacherProfileInput, Prisma.UserUncheckedCreateWithoutTeacherProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeacherProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTeacherProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeacherProfileInput, Prisma.UserUncheckedCreateWithoutTeacherProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeacherProfileInput
+  upsert?: Prisma.UserUpsertWithoutTeacherProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeacherProfileInput, Prisma.UserUpdateWithoutTeacherProfileInput>, Prisma.UserUncheckedUpdateWithoutTeacherProfileInput>
+}
+
+export type UserCreateNestedOneWithoutTeacherGroupsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeacherGroupsInput, Prisma.UserUncheckedCreateWithoutTeacherGroupsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeacherGroupsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTeacherGroupsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeacherGroupsInput, Prisma.UserUncheckedCreateWithoutTeacherGroupsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeacherGroupsInput
+  upsert?: Prisma.UserUpsertWithoutTeacherGroupsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeacherGroupsInput, Prisma.UserUpdateWithoutTeacherGroupsInput>, Prisma.UserUncheckedUpdateWithoutTeacherGroupsInput>
+}
+
+export type UserCreateNestedOneWithoutStudentProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStudentProfileInput, Prisma.UserUncheckedCreateWithoutStudentProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStudentProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutStudentProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStudentProfileInput, Prisma.UserUncheckedCreateWithoutStudentProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStudentProfileInput
+  upsert?: Prisma.UserUpsertWithoutStudentProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStudentProfileInput, Prisma.UserUpdateWithoutStudentProfileInput>, Prisma.UserUncheckedUpdateWithoutStudentProfileInput>
+}
+
+export type UserCreateNestedOneWithoutStudentGroupsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStudentGroupsInput, Prisma.UserUncheckedCreateWithoutStudentGroupsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStudentGroupsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutStudentGroupsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStudentGroupsInput, Prisma.UserUncheckedCreateWithoutStudentGroupsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStudentGroupsInput
+  upsert?: Prisma.UserUpsertWithoutStudentGroupsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStudentGroupsInput, Prisma.UserUpdateWithoutStudentGroupsInput>, Prisma.UserUncheckedUpdateWithoutStudentGroupsInput>
+}
+
+export type UserCreateWithoutCenterInput = {
+  login_id: number
+  role: $Enums.Role
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  branch?: Prisma.BranchCreateNestedOneWithoutUsersInput
+  adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCenterInput = {
+  id?: number
+  login_id: number
+  role: $Enums.Role
+  branch_id?: number | null
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCenterInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCenterInput, Prisma.UserUncheckedCreateWithoutCenterInput>
+}
+
+export type UserCreateManyCenterInputEnvelope = {
+  data: Prisma.UserCreateManyCenterInput | Prisma.UserCreateManyCenterInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserUpsertWithWhereUniqueWithoutCenterInput = {
+  where: Prisma.UserWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCenterInput, Prisma.UserUncheckedUpdateWithoutCenterInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCenterInput, Prisma.UserUncheckedCreateWithoutCenterInput>
+}
+
+export type UserUpdateWithWhereUniqueWithoutCenterInput = {
+  where: Prisma.UserWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCenterInput, Prisma.UserUncheckedUpdateWithoutCenterInput>
+}
+
+export type UserUpdateManyWithWhereWithoutCenterInput = {
+  where: Prisma.UserScalarWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutCenterInput>
+}
+
+export type UserScalarWhereInput = {
+  AND?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  OR?: Prisma.UserScalarWhereInput[]
+  NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  id?: Prisma.IntFilter<"User"> | number
+  login_id?: Prisma.IntFilter<"User"> | number
+  role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
+  center_id?: Prisma.IntNullableFilter<"User"> | number | null
+  branch_id?: Prisma.IntNullableFilter<"User"> | number | null
+  password_hash?: Prisma.StringFilter<"User"> | string
+  token_version?: Prisma.IntFilter<"User"> | number
+  last_login_at?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  status?: Prisma.EnumStatusFilter<"User"> | $Enums.Status
+  created_at?: Prisma.DateTimeFilter<"User"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+}
+
+export type UserCreateWithoutBranchInput = {
+  login_id: number
+  role: $Enums.Role
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center?: Prisma.CenterCreateNestedOneWithoutUsersInput
+  adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutBranchInput = {
+  id?: number
+  login_id: number
+  role: $Enums.Role
+  center_id?: number | null
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutBranchInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBranchInput, Prisma.UserUncheckedCreateWithoutBranchInput>
+}
+
+export type UserCreateManyBranchInputEnvelope = {
+  data: Prisma.UserCreateManyBranchInput | Prisma.UserCreateManyBranchInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserUpsertWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.UserWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBranchInput, Prisma.UserUncheckedUpdateWithoutBranchInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBranchInput, Prisma.UserUncheckedCreateWithoutBranchInput>
+}
+
+export type UserUpdateWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.UserWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBranchInput, Prisma.UserUncheckedUpdateWithoutBranchInput>
+}
+
+export type UserUpdateManyWithWhereWithoutBranchInput = {
+  where: Prisma.UserScalarWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutBranchInput>
+}
+
+export type UserCreateWithoutAdminProfileInput = {
+  login_id: number
+  role: $Enums.Role
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center?: Prisma.CenterCreateNestedOneWithoutUsersInput
+  branch?: Prisma.BranchCreateNestedOneWithoutUsersInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAdminProfileInput = {
+  id?: number
+  login_id: number
+  role: $Enums.Role
+  center_id?: number | null
+  branch_id?: number | null
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAdminProfileInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAdminProfileInput, Prisma.UserUncheckedCreateWithoutAdminProfileInput>
+}
+
+export type UserUpsertWithoutAdminProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAdminProfileInput, Prisma.UserUncheckedUpdateWithoutAdminProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAdminProfileInput, Prisma.UserUncheckedCreateWithoutAdminProfileInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAdminProfileInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAdminProfileInput, Prisma.UserUncheckedUpdateWithoutAdminProfileInput>
+}
+
+export type UserUpdateWithoutAdminProfileInput = {
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneWithoutUsersNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutUsersNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAdminProfileInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  center_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTeacherProfileInput = {
+  login_id: number
+  role: $Enums.Role
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center?: Prisma.CenterCreateNestedOneWithoutUsersInput
+  branch?: Prisma.BranchCreateNestedOneWithoutUsersInput
+  adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTeacherProfileInput = {
+  id?: number
+  login_id: number
+  role: $Enums.Role
+  center_id?: number | null
+  branch_id?: number | null
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTeacherProfileInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeacherProfileInput, Prisma.UserUncheckedCreateWithoutTeacherProfileInput>
+}
+
+export type UserUpsertWithoutTeacherProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTeacherProfileInput, Prisma.UserUncheckedUpdateWithoutTeacherProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeacherProfileInput, Prisma.UserUncheckedCreateWithoutTeacherProfileInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTeacherProfileInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTeacherProfileInput, Prisma.UserUncheckedUpdateWithoutTeacherProfileInput>
+}
+
+export type UserUpdateWithoutTeacherProfileInput = {
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneWithoutUsersNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutUsersNestedInput
+  adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTeacherProfileInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  center_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTeacherGroupsInput = {
+  login_id: number
+  role: $Enums.Role
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center?: Prisma.CenterCreateNestedOneWithoutUsersInput
+  branch?: Prisma.BranchCreateNestedOneWithoutUsersInput
+  adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTeacherGroupsInput = {
+  id?: number
+  login_id: number
+  role: $Enums.Role
+  center_id?: number | null
+  branch_id?: number | null
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTeacherGroupsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeacherGroupsInput, Prisma.UserUncheckedCreateWithoutTeacherGroupsInput>
+}
+
+export type UserUpsertWithoutTeacherGroupsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTeacherGroupsInput, Prisma.UserUncheckedUpdateWithoutTeacherGroupsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeacherGroupsInput, Prisma.UserUncheckedCreateWithoutTeacherGroupsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTeacherGroupsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTeacherGroupsInput, Prisma.UserUncheckedUpdateWithoutTeacherGroupsInput>
+}
+
+export type UserUpdateWithoutTeacherGroupsInput = {
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneWithoutUsersNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutUsersNestedInput
+  adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTeacherGroupsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  center_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutStudentProfileInput = {
+  login_id: number
+  role: $Enums.Role
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center?: Prisma.CenterCreateNestedOneWithoutUsersInput
+  branch?: Prisma.BranchCreateNestedOneWithoutUsersInput
+  adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutStudentProfileInput = {
+  id?: number
+  login_id: number
+  role: $Enums.Role
+  center_id?: number | null
+  branch_id?: number | null
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutStudentProfileInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudentProfileInput, Prisma.UserUncheckedCreateWithoutStudentProfileInput>
+}
+
+export type UserUpsertWithoutStudentProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStudentProfileInput, Prisma.UserUncheckedUpdateWithoutStudentProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudentProfileInput, Prisma.UserUncheckedCreateWithoutStudentProfileInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStudentProfileInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStudentProfileInput, Prisma.UserUncheckedUpdateWithoutStudentProfileInput>
+}
+
+export type UserUpdateWithoutStudentProfileInput = {
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneWithoutUsersNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutUsersNestedInput
+  adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStudentProfileInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  center_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutStudentGroupsInput = {
+  login_id: number
+  role: $Enums.Role
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center?: Prisma.CenterCreateNestedOneWithoutUsersInput
+  branch?: Prisma.BranchCreateNestedOneWithoutUsersInput
+  adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutStudentGroupsInput = {
+  id?: number
+  login_id: number
+  role: $Enums.Role
+  center_id?: number | null
+  branch_id?: number | null
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutStudentGroupsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudentGroupsInput, Prisma.UserUncheckedCreateWithoutStudentGroupsInput>
+}
+
+export type UserUpsertWithoutStudentGroupsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStudentGroupsInput, Prisma.UserUncheckedUpdateWithoutStudentGroupsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudentGroupsInput, Prisma.UserUncheckedCreateWithoutStudentGroupsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStudentGroupsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStudentGroupsInput, Prisma.UserUncheckedUpdateWithoutStudentGroupsInput>
+}
+
+export type UserUpdateWithoutStudentGroupsInput = {
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneWithoutUsersNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutUsersNestedInput
+  adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStudentGroupsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  center_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateManyCenterInput = {
+  id?: number
+  login_id: number
+  role: $Enums.Role
+  branch_id?: number | null
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+}
+
+export type UserUpdateWithoutCenterInput = {
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branch?: Prisma.BranchUpdateOneWithoutUsersNestedInput
+  adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCenterInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateManyWithoutCenterInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type UserCreateManyBranchInput = {
+  id?: number
+  login_id: number
+  role: $Enums.Role
+  center_id?: number | null
+  password_hash: string
+  token_version?: number
+  last_login_at?: Date | string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+}
+
+export type UserUpdateWithoutBranchInput = {
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneWithoutUsersNestedInput
+  adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBranchInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  center_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutUserNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateManyWithoutBranchInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login_id?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  center_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+
+/**
+ * Count Type UserCountOutputType
+ */
+
+export type UserCountOutputType = {
+  studentGroups: number
+  teacherGroups: number
+}
+
+export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  studentGroups?: boolean | UserCountOutputTypeCountStudentGroupsArgs
+  teacherGroups?: boolean | UserCountOutputTypeCountTeacherGroupsArgs
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCountOutputType
+   */
+  select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountStudentGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentGroupWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTeacherGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeacherGroupWhereInput
+}
 
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -692,19 +1520,21 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   role?: boolean
   center_id?: boolean
   branch_id?: boolean
-  fullname?: boolean
-  phone?: boolean
-  email?: boolean
-  photo?: boolean
-  telegram?: boolean
   password_hash?: boolean
-  must_change_password?: boolean
   token_version?: boolean
   last_login_at?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
+  center?: boolean | Prisma.User$centerArgs<ExtArgs>
+  branch?: boolean | Prisma.User$branchArgs<ExtArgs>
+  adminProfile?: boolean | Prisma.User$adminProfileArgs<ExtArgs>
+  teacherProfile?: boolean | Prisma.User$teacherProfileArgs<ExtArgs>
+  studentProfile?: boolean | Prisma.User$studentProfileArgs<ExtArgs>
+  studentGroups?: boolean | Prisma.User$studentGroupsArgs<ExtArgs>
+  teacherGroups?: boolean | Prisma.User$teacherGroupsArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -713,19 +1543,15 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   center_id?: boolean
   branch_id?: boolean
-  fullname?: boolean
-  phone?: boolean
-  email?: boolean
-  photo?: boolean
-  telegram?: boolean
   password_hash?: boolean
-  must_change_password?: boolean
   token_version?: boolean
   last_login_at?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
+  center?: boolean | Prisma.User$centerArgs<ExtArgs>
+  branch?: boolean | Prisma.User$branchArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -734,19 +1560,15 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   center_id?: boolean
   branch_id?: boolean
-  fullname?: boolean
-  phone?: boolean
-  email?: boolean
-  photo?: boolean
-  telegram?: boolean
   password_hash?: boolean
-  must_change_password?: boolean
   token_version?: boolean
   last_login_at?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
+  center?: boolean | Prisma.User$centerArgs<ExtArgs>
+  branch?: boolean | Prisma.User$branchArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -755,13 +1577,7 @@ export type UserSelectScalar = {
   role?: boolean
   center_id?: boolean
   branch_id?: boolean
-  fullname?: boolean
-  phone?: boolean
-  email?: boolean
-  photo?: boolean
-  telegram?: boolean
   password_hash?: boolean
-  must_change_password?: boolean
   token_version?: boolean
   last_login_at?: boolean
   status?: boolean
@@ -770,24 +1586,44 @@ export type UserSelectScalar = {
   deleted_at?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "login_id" | "role" | "center_id" | "branch_id" | "fullname" | "phone" | "email" | "photo" | "telegram" | "password_hash" | "must_change_password" | "token_version" | "last_login_at" | "status" | "created_at" | "updated_at" | "deleted_at", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "login_id" | "role" | "center_id" | "branch_id" | "password_hash" | "token_version" | "last_login_at" | "status" | "created_at" | "updated_at" | "deleted_at", ExtArgs["result"]["user"]>
+export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  center?: boolean | Prisma.User$centerArgs<ExtArgs>
+  branch?: boolean | Prisma.User$branchArgs<ExtArgs>
+  adminProfile?: boolean | Prisma.User$adminProfileArgs<ExtArgs>
+  teacherProfile?: boolean | Prisma.User$teacherProfileArgs<ExtArgs>
+  studentProfile?: boolean | Prisma.User$studentProfileArgs<ExtArgs>
+  studentGroups?: boolean | Prisma.User$studentGroupsArgs<ExtArgs>
+  teacherGroups?: boolean | Prisma.User$teacherGroupsArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  center?: boolean | Prisma.User$centerArgs<ExtArgs>
+  branch?: boolean | Prisma.User$branchArgs<ExtArgs>
+}
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  center?: boolean | Prisma.User$centerArgs<ExtArgs>
+  branch?: boolean | Prisma.User$branchArgs<ExtArgs>
+}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
-  objects: {}
+  objects: {
+    center: Prisma.$CenterPayload<ExtArgs> | null
+    branch: Prisma.$BranchPayload<ExtArgs> | null
+    adminProfile: Prisma.$AdminProfilePayload<ExtArgs> | null
+    teacherProfile: Prisma.$TeacherProfilePayload<ExtArgs> | null
+    studentProfile: Prisma.$StudentProfilePayload<ExtArgs> | null
+    studentGroups: Prisma.$StudentGroupPayload<ExtArgs>[]
+    teacherGroups: Prisma.$TeacherGroupPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     login_id: number
     role: $Enums.Role
     center_id: number | null
     branch_id: number | null
-    fullname: string
-    phone: string
-    email: string | null
-    photo: string | null
-    telegram: string | null
     password_hash: string
-    must_change_password: boolean
     token_version: number
     last_login_at: Date | null
     status: $Enums.Status
@@ -1188,6 +2024,13 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  center<T extends Prisma.User$centerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$centerArgs<ExtArgs>>): Prisma.Prisma__CenterClient<runtime.Types.Result.GetResult<Prisma.$CenterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  branch<T extends Prisma.User$branchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$branchArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  adminProfile<T extends Prisma.User$adminProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$adminProfileArgs<ExtArgs>>): Prisma.Prisma__AdminProfileClient<runtime.Types.Result.GetResult<Prisma.$AdminProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  teacherProfile<T extends Prisma.User$teacherProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teacherProfileArgs<ExtArgs>>): Prisma.Prisma__TeacherProfileClient<runtime.Types.Result.GetResult<Prisma.$TeacherProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  studentProfile<T extends Prisma.User$studentProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentProfileArgs<ExtArgs>>): Prisma.Prisma__StudentProfileClient<runtime.Types.Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  studentGroups<T extends Prisma.User$studentGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teacherGroups<T extends Prisma.User$teacherGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teacherGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1222,13 +2065,7 @@ export interface UserFieldRefs {
   readonly role: Prisma.FieldRef<"User", 'Role'>
   readonly center_id: Prisma.FieldRef<"User", 'Int'>
   readonly branch_id: Prisma.FieldRef<"User", 'Int'>
-  readonly fullname: Prisma.FieldRef<"User", 'String'>
-  readonly phone: Prisma.FieldRef<"User", 'String'>
-  readonly email: Prisma.FieldRef<"User", 'String'>
-  readonly photo: Prisma.FieldRef<"User", 'String'>
-  readonly telegram: Prisma.FieldRef<"User", 'String'>
   readonly password_hash: Prisma.FieldRef<"User", 'String'>
-  readonly must_change_password: Prisma.FieldRef<"User", 'Boolean'>
   readonly token_version: Prisma.FieldRef<"User", 'Int'>
   readonly last_login_at: Prisma.FieldRef<"User", 'DateTime'>
   readonly status: Prisma.FieldRef<"User", 'Status'>
@@ -1252,6 +2089,10 @@ export type UserFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1270,6 +2111,10 @@ export type UserFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1287,6 +2132,10 @@ export type UserFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which User to fetch.
    */
@@ -1336,6 +2185,10 @@ export type UserFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where?: Prisma.UserWhereInput
@@ -1383,6 +2236,10 @@ export type UserFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which Users to fetch.
    */
@@ -1432,6 +2289,10 @@ export type UserCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * The data needed to create a User.
    */
   data: Prisma.XOR<Prisma.UserCreateInput, Prisma.UserUncheckedCreateInput>
@@ -1465,6 +2326,10 @@ export type UserCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.UserCreateManyInput | Prisma.UserCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1479,6 +2344,10 @@ export type UserUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * The data needed to update a User.
    */
@@ -1531,6 +2400,10 @@ export type UserUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Users to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1545,6 +2418,10 @@ export type UserUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * The filter to search for the User to update in case it exists.
    */
@@ -1572,6 +2449,10 @@ export type UserDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter which User to delete.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1592,6 +2473,149 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * User.center
+ */
+export type User$centerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Center
+   */
+  select?: Prisma.CenterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Center
+   */
+  omit?: Prisma.CenterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CenterInclude<ExtArgs> | null
+  where?: Prisma.CenterWhereInput
+}
+
+/**
+ * User.branch
+ */
+export type User$branchArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Branch
+   */
+  select?: Prisma.BranchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Branch
+   */
+  omit?: Prisma.BranchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchInclude<ExtArgs> | null
+  where?: Prisma.BranchWhereInput
+}
+
+/**
+ * User.adminProfile
+ */
+export type User$adminProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdminProfile
+   */
+  select?: Prisma.AdminProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdminProfile
+   */
+  omit?: Prisma.AdminProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdminProfileInclude<ExtArgs> | null
+  where?: Prisma.AdminProfileWhereInput
+}
+
+/**
+ * User.teacherProfile
+ */
+export type User$teacherProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeacherProfile
+   */
+  select?: Prisma.TeacherProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeacherProfile
+   */
+  omit?: Prisma.TeacherProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherProfileInclude<ExtArgs> | null
+  where?: Prisma.TeacherProfileWhereInput
+}
+
+/**
+ * User.studentProfile
+ */
+export type User$studentProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentProfile
+   */
+  select?: Prisma.StudentProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentProfile
+   */
+  omit?: Prisma.StudentProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentProfileInclude<ExtArgs> | null
+  where?: Prisma.StudentProfileWhereInput
+}
+
+/**
+ * User.studentGroups
+ */
+export type User$studentGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentGroup
+   */
+  select?: Prisma.StudentGroupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentGroup
+   */
+  omit?: Prisma.StudentGroupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentGroupInclude<ExtArgs> | null
+  where?: Prisma.StudentGroupWhereInput
+  orderBy?: Prisma.StudentGroupOrderByWithRelationInput | Prisma.StudentGroupOrderByWithRelationInput[]
+  cursor?: Prisma.StudentGroupWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentGroupScalarFieldEnum | Prisma.StudentGroupScalarFieldEnum[]
+}
+
+/**
+ * User.teacherGroups
+ */
+export type User$teacherGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeacherGroup
+   */
+  select?: Prisma.TeacherGroupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeacherGroup
+   */
+  omit?: Prisma.TeacherGroupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherGroupInclude<ExtArgs> | null
+  where?: Prisma.TeacherGroupWhereInput
+  orderBy?: Prisma.TeacherGroupOrderByWithRelationInput | Prisma.TeacherGroupOrderByWithRelationInput[]
+  cursor?: Prisma.TeacherGroupWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeacherGroupScalarFieldEnum | Prisma.TeacherGroupScalarFieldEnum[]
+}
+
+/**
  * User without action
  */
 export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1603,4 +2627,8 @@ export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
 }

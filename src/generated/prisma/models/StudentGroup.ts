@@ -319,6 +319,7 @@ export type StudentGroupWhereInput = {
   center?: Prisma.XOR<Prisma.CenterScalarRelationFilter, Prisma.CenterWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type StudentGroupOrderByWithRelationInput = {
@@ -340,6 +341,7 @@ export type StudentGroupOrderByWithRelationInput = {
   center?: Prisma.CenterOrderByWithRelationInput
   branch?: Prisma.BranchOrderByWithRelationInput
   group?: Prisma.GroupOrderByWithRelationInput
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type StudentGroupWhereUniqueInput = Prisma.AtLeast<{
@@ -365,6 +367,7 @@ export type StudentGroupWhereUniqueInput = Prisma.AtLeast<{
   center?: Prisma.XOR<Prisma.CenterScalarRelationFilter, Prisma.CenterWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "student_id_group_id">
 
 export type StudentGroupOrderByWithAggregationInput = {
@@ -412,7 +415,6 @@ export type StudentGroupScalarWhereWithAggregatesInput = {
 }
 
 export type StudentGroupCreateInput = {
-  student_id: number
   enrollment_status?: $Enums.EnrollmentStatus
   joined_at: Date | string
   left_at?: Date | string | null
@@ -426,6 +428,7 @@ export type StudentGroupCreateInput = {
   center: Prisma.CenterCreateNestedOneWithoutStudentGroupsInput
   branch: Prisma.BranchCreateNestedOneWithoutStudentGroupsInput
   group: Prisma.GroupCreateNestedOneWithoutStudentGroupsInput
+  user: Prisma.UserCreateNestedOneWithoutStudentGroupsInput
 }
 
 export type StudentGroupUncheckedCreateInput = {
@@ -447,7 +450,6 @@ export type StudentGroupUncheckedCreateInput = {
 }
 
 export type StudentGroupUpdateInput = {
-  student_id?: Prisma.IntFieldUpdateOperationsInput | number
   enrollment_status?: Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput | $Enums.EnrollmentStatus
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -461,6 +463,7 @@ export type StudentGroupUpdateInput = {
   center?: Prisma.CenterUpdateOneRequiredWithoutStudentGroupsNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutStudentGroupsNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutStudentGroupsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentGroupsNestedInput
 }
 
 export type StudentGroupUncheckedUpdateInput = {
@@ -500,7 +503,6 @@ export type StudentGroupCreateManyInput = {
 }
 
 export type StudentGroupUpdateManyMutationInput = {
-  student_id?: Prisma.IntFieldUpdateOperationsInput | number
   enrollment_status?: Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput | $Enums.EnrollmentStatus
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -702,6 +704,48 @@ export type StudentGroupUncheckedUpdateManyWithoutBranchNestedInput = {
   deleteMany?: Prisma.StudentGroupScalarWhereInput | Prisma.StudentGroupScalarWhereInput[]
 }
 
+export type StudentGroupCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.StudentGroupCreateWithoutUserInput, Prisma.StudentGroupUncheckedCreateWithoutUserInput> | Prisma.StudentGroupCreateWithoutUserInput[] | Prisma.StudentGroupUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.StudentGroupCreateOrConnectWithoutUserInput | Prisma.StudentGroupCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.StudentGroupCreateManyUserInputEnvelope
+  connect?: Prisma.StudentGroupWhereUniqueInput | Prisma.StudentGroupWhereUniqueInput[]
+}
+
+export type StudentGroupUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.StudentGroupCreateWithoutUserInput, Prisma.StudentGroupUncheckedCreateWithoutUserInput> | Prisma.StudentGroupCreateWithoutUserInput[] | Prisma.StudentGroupUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.StudentGroupCreateOrConnectWithoutUserInput | Prisma.StudentGroupCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.StudentGroupCreateManyUserInputEnvelope
+  connect?: Prisma.StudentGroupWhereUniqueInput | Prisma.StudentGroupWhereUniqueInput[]
+}
+
+export type StudentGroupUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentGroupCreateWithoutUserInput, Prisma.StudentGroupUncheckedCreateWithoutUserInput> | Prisma.StudentGroupCreateWithoutUserInput[] | Prisma.StudentGroupUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.StudentGroupCreateOrConnectWithoutUserInput | Prisma.StudentGroupCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.StudentGroupUpsertWithWhereUniqueWithoutUserInput | Prisma.StudentGroupUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.StudentGroupCreateManyUserInputEnvelope
+  set?: Prisma.StudentGroupWhereUniqueInput | Prisma.StudentGroupWhereUniqueInput[]
+  disconnect?: Prisma.StudentGroupWhereUniqueInput | Prisma.StudentGroupWhereUniqueInput[]
+  delete?: Prisma.StudentGroupWhereUniqueInput | Prisma.StudentGroupWhereUniqueInput[]
+  connect?: Prisma.StudentGroupWhereUniqueInput | Prisma.StudentGroupWhereUniqueInput[]
+  update?: Prisma.StudentGroupUpdateWithWhereUniqueWithoutUserInput | Prisma.StudentGroupUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.StudentGroupUpdateManyWithWhereWithoutUserInput | Prisma.StudentGroupUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.StudentGroupScalarWhereInput | Prisma.StudentGroupScalarWhereInput[]
+}
+
+export type StudentGroupUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentGroupCreateWithoutUserInput, Prisma.StudentGroupUncheckedCreateWithoutUserInput> | Prisma.StudentGroupCreateWithoutUserInput[] | Prisma.StudentGroupUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.StudentGroupCreateOrConnectWithoutUserInput | Prisma.StudentGroupCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.StudentGroupUpsertWithWhereUniqueWithoutUserInput | Prisma.StudentGroupUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.StudentGroupCreateManyUserInputEnvelope
+  set?: Prisma.StudentGroupWhereUniqueInput | Prisma.StudentGroupWhereUniqueInput[]
+  disconnect?: Prisma.StudentGroupWhereUniqueInput | Prisma.StudentGroupWhereUniqueInput[]
+  delete?: Prisma.StudentGroupWhereUniqueInput | Prisma.StudentGroupWhereUniqueInput[]
+  connect?: Prisma.StudentGroupWhereUniqueInput | Prisma.StudentGroupWhereUniqueInput[]
+  update?: Prisma.StudentGroupUpdateWithWhereUniqueWithoutUserInput | Prisma.StudentGroupUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.StudentGroupUpdateManyWithWhereWithoutUserInput | Prisma.StudentGroupUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.StudentGroupScalarWhereInput | Prisma.StudentGroupScalarWhereInput[]
+}
+
 export type StudentGroupCreateNestedManyWithoutGroupInput = {
   create?: Prisma.XOR<Prisma.StudentGroupCreateWithoutGroupInput, Prisma.StudentGroupUncheckedCreateWithoutGroupInput> | Prisma.StudentGroupCreateWithoutGroupInput[] | Prisma.StudentGroupUncheckedCreateWithoutGroupInput[]
   connectOrCreate?: Prisma.StudentGroupCreateOrConnectWithoutGroupInput | Prisma.StudentGroupCreateOrConnectWithoutGroupInput[]
@@ -757,7 +801,6 @@ export type NullableDecimalFieldUpdateOperationsInput = {
 }
 
 export type StudentGroupCreateWithoutCenterInput = {
-  student_id: number
   enrollment_status?: $Enums.EnrollmentStatus
   joined_at: Date | string
   left_at?: Date | string | null
@@ -770,6 +813,7 @@ export type StudentGroupCreateWithoutCenterInput = {
   deleted_at?: Date | string | null
   branch: Prisma.BranchCreateNestedOneWithoutStudentGroupsInput
   group: Prisma.GroupCreateNestedOneWithoutStudentGroupsInput
+  user: Prisma.UserCreateNestedOneWithoutStudentGroupsInput
 }
 
 export type StudentGroupUncheckedCreateWithoutCenterInput = {
@@ -837,7 +881,6 @@ export type StudentGroupScalarWhereInput = {
 }
 
 export type StudentGroupCreateWithoutBranchInput = {
-  student_id: number
   enrollment_status?: $Enums.EnrollmentStatus
   joined_at: Date | string
   left_at?: Date | string | null
@@ -850,6 +893,7 @@ export type StudentGroupCreateWithoutBranchInput = {
   deleted_at?: Date | string | null
   center: Prisma.CenterCreateNestedOneWithoutStudentGroupsInput
   group: Prisma.GroupCreateNestedOneWithoutStudentGroupsInput
+  user: Prisma.UserCreateNestedOneWithoutStudentGroupsInput
 }
 
 export type StudentGroupUncheckedCreateWithoutBranchInput = {
@@ -895,8 +939,7 @@ export type StudentGroupUpdateManyWithWhereWithoutBranchInput = {
   data: Prisma.XOR<Prisma.StudentGroupUpdateManyMutationInput, Prisma.StudentGroupUncheckedUpdateManyWithoutBranchInput>
 }
 
-export type StudentGroupCreateWithoutGroupInput = {
-  student_id: number
+export type StudentGroupCreateWithoutUserInput = {
   enrollment_status?: $Enums.EnrollmentStatus
   joined_at: Date | string
   left_at?: Date | string | null
@@ -909,6 +952,66 @@ export type StudentGroupCreateWithoutGroupInput = {
   deleted_at?: Date | string | null
   center: Prisma.CenterCreateNestedOneWithoutStudentGroupsInput
   branch: Prisma.BranchCreateNestedOneWithoutStudentGroupsInput
+  group: Prisma.GroupCreateNestedOneWithoutStudentGroupsInput
+}
+
+export type StudentGroupUncheckedCreateWithoutUserInput = {
+  id?: number
+  center_id: number
+  branch_id: number
+  group_id: number
+  enrollment_status?: $Enums.EnrollmentStatus
+  joined_at: Date | string
+  left_at?: Date | string | null
+  frozen_from?: Date | string | null
+  frozen_until?: Date | string | null
+  frozen_reason?: string | null
+  discount_percent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+}
+
+export type StudentGroupCreateOrConnectWithoutUserInput = {
+  where: Prisma.StudentGroupWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentGroupCreateWithoutUserInput, Prisma.StudentGroupUncheckedCreateWithoutUserInput>
+}
+
+export type StudentGroupCreateManyUserInputEnvelope = {
+  data: Prisma.StudentGroupCreateManyUserInput | Prisma.StudentGroupCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type StudentGroupUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.StudentGroupWhereUniqueInput
+  update: Prisma.XOR<Prisma.StudentGroupUpdateWithoutUserInput, Prisma.StudentGroupUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.StudentGroupCreateWithoutUserInput, Prisma.StudentGroupUncheckedCreateWithoutUserInput>
+}
+
+export type StudentGroupUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.StudentGroupWhereUniqueInput
+  data: Prisma.XOR<Prisma.StudentGroupUpdateWithoutUserInput, Prisma.StudentGroupUncheckedUpdateWithoutUserInput>
+}
+
+export type StudentGroupUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.StudentGroupScalarWhereInput
+  data: Prisma.XOR<Prisma.StudentGroupUpdateManyMutationInput, Prisma.StudentGroupUncheckedUpdateManyWithoutUserInput>
+}
+
+export type StudentGroupCreateWithoutGroupInput = {
+  enrollment_status?: $Enums.EnrollmentStatus
+  joined_at: Date | string
+  left_at?: Date | string | null
+  frozen_from?: Date | string | null
+  frozen_until?: Date | string | null
+  frozen_reason?: string | null
+  discount_percent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center: Prisma.CenterCreateNestedOneWithoutStudentGroupsInput
+  branch: Prisma.BranchCreateNestedOneWithoutStudentGroupsInput
+  user: Prisma.UserCreateNestedOneWithoutStudentGroupsInput
 }
 
 export type StudentGroupUncheckedCreateWithoutGroupInput = {
@@ -972,7 +1075,6 @@ export type StudentGroupCreateManyCenterInput = {
 }
 
 export type StudentGroupUpdateWithoutCenterInput = {
-  student_id?: Prisma.IntFieldUpdateOperationsInput | number
   enrollment_status?: Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput | $Enums.EnrollmentStatus
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -985,6 +1087,7 @@ export type StudentGroupUpdateWithoutCenterInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   branch?: Prisma.BranchUpdateOneRequiredWithoutStudentGroupsNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutStudentGroupsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentGroupsNestedInput
 }
 
 export type StudentGroupUncheckedUpdateWithoutCenterInput = {
@@ -1039,7 +1142,6 @@ export type StudentGroupCreateManyBranchInput = {
 }
 
 export type StudentGroupUpdateWithoutBranchInput = {
-  student_id?: Prisma.IntFieldUpdateOperationsInput | number
   enrollment_status?: Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput | $Enums.EnrollmentStatus
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1052,6 +1154,7 @@ export type StudentGroupUpdateWithoutBranchInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   center?: Prisma.CenterUpdateOneRequiredWithoutStudentGroupsNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutStudentGroupsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentGroupsNestedInput
 }
 
 export type StudentGroupUncheckedUpdateWithoutBranchInput = {
@@ -1088,6 +1191,73 @@ export type StudentGroupUncheckedUpdateManyWithoutBranchInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
+export type StudentGroupCreateManyUserInput = {
+  id?: number
+  center_id: number
+  branch_id: number
+  group_id: number
+  enrollment_status?: $Enums.EnrollmentStatus
+  joined_at: Date | string
+  left_at?: Date | string | null
+  frozen_from?: Date | string | null
+  frozen_until?: Date | string | null
+  frozen_reason?: string | null
+  discount_percent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+}
+
+export type StudentGroupUpdateWithoutUserInput = {
+  enrollment_status?: Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput | $Enums.EnrollmentStatus
+  joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  frozen_from?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  frozen_until?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  frozen_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discount_percent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneRequiredWithoutStudentGroupsNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutStudentGroupsNestedInput
+  group?: Prisma.GroupUpdateOneRequiredWithoutStudentGroupsNestedInput
+}
+
+export type StudentGroupUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  branch_id?: Prisma.IntFieldUpdateOperationsInput | number
+  group_id?: Prisma.IntFieldUpdateOperationsInput | number
+  enrollment_status?: Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput | $Enums.EnrollmentStatus
+  joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  frozen_from?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  frozen_until?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  frozen_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discount_percent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type StudentGroupUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  branch_id?: Prisma.IntFieldUpdateOperationsInput | number
+  group_id?: Prisma.IntFieldUpdateOperationsInput | number
+  enrollment_status?: Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput | $Enums.EnrollmentStatus
+  joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  frozen_from?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  frozen_until?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  frozen_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discount_percent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
 export type StudentGroupCreateManyGroupInput = {
   id?: number
   center_id: number
@@ -1106,7 +1276,6 @@ export type StudentGroupCreateManyGroupInput = {
 }
 
 export type StudentGroupUpdateWithoutGroupInput = {
-  student_id?: Prisma.IntFieldUpdateOperationsInput | number
   enrollment_status?: Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput | $Enums.EnrollmentStatus
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1119,6 +1288,7 @@ export type StudentGroupUpdateWithoutGroupInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   center?: Prisma.CenterUpdateOneRequiredWithoutStudentGroupsNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutStudentGroupsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStudentGroupsNestedInput
 }
 
 export type StudentGroupUncheckedUpdateWithoutGroupInput = {
@@ -1176,6 +1346,7 @@ export type StudentGroupSelect<ExtArgs extends runtime.Types.Extensions.Internal
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["studentGroup"]>
 
 export type StudentGroupSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1197,6 +1368,7 @@ export type StudentGroupSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["studentGroup"]>
 
 export type StudentGroupSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1218,6 +1390,7 @@ export type StudentGroupSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["studentGroup"]>
 
 export type StudentGroupSelectScalar = {
@@ -1243,16 +1416,19 @@ export type StudentGroupInclude<ExtArgs extends runtime.Types.Extensions.Interna
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type StudentGroupIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type StudentGroupIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $StudentGroupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1261,6 +1437,7 @@ export type $StudentGroupPayload<ExtArgs extends runtime.Types.Extensions.Intern
     center: Prisma.$CenterPayload<ExtArgs>
     branch: Prisma.$BranchPayload<ExtArgs>
     group: Prisma.$GroupPayload<ExtArgs>
+    user: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1675,6 +1852,7 @@ export interface Prisma__StudentGroupClient<T, Null = never, ExtArgs extends run
   center<T extends Prisma.CenterDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CenterDefaultArgs<ExtArgs>>): Prisma.Prisma__CenterClient<runtime.Types.Result.GetResult<Prisma.$CenterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   group<T extends Prisma.GroupDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GroupDefaultArgs<ExtArgs>>): Prisma.Prisma__GroupClient<runtime.Types.Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

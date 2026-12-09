@@ -303,6 +303,8 @@ ALTER TABLE "students_group" ADD CONSTRAINT "students_group_branch_id_fkey" FORE
 
 -- AddForeignKey
 ALTER TABLE "students_group" ADD CONSTRAINT "students_group_group_id_fkey" FOREIGN KEY ("group_id") REFERENCES "groups"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- Global Login ID Sequence
 CREATE SEQUENCE global_login_id_seq START WITH 10000 INCREMENT BY 1 NO CYCLE;
 
 DROP INDEX IF EXISTS "centers_name_key";

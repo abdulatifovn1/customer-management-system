@@ -314,6 +314,7 @@ export type TeacherProfileWhereInput = {
   deleted_at?: Prisma.DateTimeNullableFilter<"TeacherProfile"> | Date | string | null
   center?: Prisma.XOR<Prisma.CenterScalarRelationFilter, Prisma.CenterWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type TeacherProfileOrderByWithRelationInput = {
@@ -334,6 +335,7 @@ export type TeacherProfileOrderByWithRelationInput = {
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   center?: Prisma.CenterOrderByWithRelationInput
   branch?: Prisma.BranchOrderByWithRelationInput
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type TeacherProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -358,6 +360,7 @@ export type TeacherProfileWhereUniqueInput = Prisma.AtLeast<{
   deleted_at?: Prisma.DateTimeNullableFilter<"TeacherProfile"> | Date | string | null
   center?: Prisma.XOR<Prisma.CenterScalarRelationFilter, Prisma.CenterWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "user_id" | "phone_branch_id">
 
 export type TeacherProfileOrderByWithAggregationInput = {
@@ -405,7 +408,6 @@ export type TeacherProfileScalarWhereWithAggregatesInput = {
 }
 
 export type TeacherProfileCreateInput = {
-  user_id: number
   fullname: string
   phone: string
   email?: string | null
@@ -419,6 +421,7 @@ export type TeacherProfileCreateInput = {
   deleted_at?: Date | string | null
   center: Prisma.CenterCreateNestedOneWithoutTeacherProfilesInput
   branch: Prisma.BranchCreateNestedOneWithoutTeacherProfilesInput
+  user: Prisma.UserCreateNestedOneWithoutTeacherProfileInput
 }
 
 export type TeacherProfileUncheckedCreateInput = {
@@ -440,7 +443,6 @@ export type TeacherProfileUncheckedCreateInput = {
 }
 
 export type TeacherProfileUpdateInput = {
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -454,6 +456,7 @@ export type TeacherProfileUpdateInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   center?: Prisma.CenterUpdateOneRequiredWithoutTeacherProfilesNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeacherProfilesNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutTeacherProfileNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateInput = {
@@ -493,7 +496,6 @@ export type TeacherProfileCreateManyInput = {
 }
 
 export type TeacherProfileUpdateManyMutationInput = {
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -533,6 +535,11 @@ export type TeacherProfileListRelationFilter = {
 
 export type TeacherProfileOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type TeacherProfileNullableScalarRelationFilter = {
+  is?: Prisma.TeacherProfileWhereInput | null
+  isNot?: Prisma.TeacherProfileWhereInput | null
 }
 
 export type TeacherProfilePhoneBranch_idCompoundUniqueInput = {
@@ -694,12 +701,39 @@ export type TeacherProfileUncheckedUpdateManyWithoutBranchNestedInput = {
   deleteMany?: Prisma.TeacherProfileScalarWhereInput | Prisma.TeacherProfileScalarWhereInput[]
 }
 
-export type EnumGenderFieldUpdateOperationsInput = {
-  set?: $Enums.Gender
+export type TeacherProfileCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.TeacherProfileCreateWithoutUserInput, Prisma.TeacherProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.TeacherProfileCreateOrConnectWithoutUserInput
+  connect?: Prisma.TeacherProfileWhereUniqueInput
+}
+
+export type TeacherProfileUncheckedCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.TeacherProfileCreateWithoutUserInput, Prisma.TeacherProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.TeacherProfileCreateOrConnectWithoutUserInput
+  connect?: Prisma.TeacherProfileWhereUniqueInput
+}
+
+export type TeacherProfileUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.TeacherProfileCreateWithoutUserInput, Prisma.TeacherProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.TeacherProfileCreateOrConnectWithoutUserInput
+  upsert?: Prisma.TeacherProfileUpsertWithoutUserInput
+  disconnect?: Prisma.TeacherProfileWhereInput | boolean
+  delete?: Prisma.TeacherProfileWhereInput | boolean
+  connect?: Prisma.TeacherProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherProfileUpdateToOneWithWhereWithoutUserInput, Prisma.TeacherProfileUpdateWithoutUserInput>, Prisma.TeacherProfileUncheckedUpdateWithoutUserInput>
+}
+
+export type TeacherProfileUncheckedUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.TeacherProfileCreateWithoutUserInput, Prisma.TeacherProfileUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.TeacherProfileCreateOrConnectWithoutUserInput
+  upsert?: Prisma.TeacherProfileUpsertWithoutUserInput
+  disconnect?: Prisma.TeacherProfileWhereInput | boolean
+  delete?: Prisma.TeacherProfileWhereInput | boolean
+  connect?: Prisma.TeacherProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherProfileUpdateToOneWithWhereWithoutUserInput, Prisma.TeacherProfileUpdateWithoutUserInput>, Prisma.TeacherProfileUncheckedUpdateWithoutUserInput>
 }
 
 export type TeacherProfileCreateWithoutCenterInput = {
-  user_id: number
   fullname: string
   phone: string
   email?: string | null
@@ -712,6 +746,7 @@ export type TeacherProfileCreateWithoutCenterInput = {
   updated_at?: Date | string
   deleted_at?: Date | string | null
   branch: Prisma.BranchCreateNestedOneWithoutTeacherProfilesInput
+  user: Prisma.UserCreateNestedOneWithoutTeacherProfileInput
 }
 
 export type TeacherProfileUncheckedCreateWithoutCenterInput = {
@@ -779,7 +814,6 @@ export type TeacherProfileScalarWhereInput = {
 }
 
 export type TeacherProfileCreateWithoutBranchInput = {
-  user_id: number
   fullname: string
   phone: string
   email?: string | null
@@ -792,6 +826,7 @@ export type TeacherProfileCreateWithoutBranchInput = {
   updated_at?: Date | string
   deleted_at?: Date | string | null
   center: Prisma.CenterCreateNestedOneWithoutTeacherProfilesInput
+  user: Prisma.UserCreateNestedOneWithoutTeacherProfileInput
 }
 
 export type TeacherProfileUncheckedCreateWithoutBranchInput = {
@@ -837,6 +872,88 @@ export type TeacherProfileUpdateManyWithWhereWithoutBranchInput = {
   data: Prisma.XOR<Prisma.TeacherProfileUpdateManyMutationInput, Prisma.TeacherProfileUncheckedUpdateManyWithoutBranchInput>
 }
 
+export type TeacherProfileCreateWithoutUserInput = {
+  fullname: string
+  phone: string
+  email?: string | null
+  birth_date: Date | string
+  gender: $Enums.Gender
+  photo?: string | null
+  coin_balance?: number
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center: Prisma.CenterCreateNestedOneWithoutTeacherProfilesInput
+  branch: Prisma.BranchCreateNestedOneWithoutTeacherProfilesInput
+}
+
+export type TeacherProfileUncheckedCreateWithoutUserInput = {
+  id?: number
+  center_id: number
+  branch_id: number
+  fullname: string
+  phone: string
+  email?: string | null
+  birth_date: Date | string
+  gender: $Enums.Gender
+  photo?: string | null
+  coin_balance?: number
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+}
+
+export type TeacherProfileCreateOrConnectWithoutUserInput = {
+  where: Prisma.TeacherProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.TeacherProfileCreateWithoutUserInput, Prisma.TeacherProfileUncheckedCreateWithoutUserInput>
+}
+
+export type TeacherProfileUpsertWithoutUserInput = {
+  update: Prisma.XOR<Prisma.TeacherProfileUpdateWithoutUserInput, Prisma.TeacherProfileUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.TeacherProfileCreateWithoutUserInput, Prisma.TeacherProfileUncheckedCreateWithoutUserInput>
+  where?: Prisma.TeacherProfileWhereInput
+}
+
+export type TeacherProfileUpdateToOneWithWhereWithoutUserInput = {
+  where?: Prisma.TeacherProfileWhereInput
+  data: Prisma.XOR<Prisma.TeacherProfileUpdateWithoutUserInput, Prisma.TeacherProfileUncheckedUpdateWithoutUserInput>
+}
+
+export type TeacherProfileUpdateWithoutUserInput = {
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coin_balance?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneRequiredWithoutTeacherProfilesNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutTeacherProfilesNestedInput
+}
+
+export type TeacherProfileUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  branch_id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coin_balance?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
 export type TeacherProfileCreateManyCenterInput = {
   id?: number
   user_id: number
@@ -855,7 +972,6 @@ export type TeacherProfileCreateManyCenterInput = {
 }
 
 export type TeacherProfileUpdateWithoutCenterInput = {
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -868,6 +984,7 @@ export type TeacherProfileUpdateWithoutCenterInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeacherProfilesNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutTeacherProfileNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateWithoutCenterInput = {
@@ -922,7 +1039,6 @@ export type TeacherProfileCreateManyBranchInput = {
 }
 
 export type TeacherProfileUpdateWithoutBranchInput = {
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -935,6 +1051,7 @@ export type TeacherProfileUpdateWithoutBranchInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   center?: Prisma.CenterUpdateOneRequiredWithoutTeacherProfilesNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutTeacherProfileNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateWithoutBranchInput = {
@@ -991,6 +1108,7 @@ export type TeacherProfileSelect<ExtArgs extends runtime.Types.Extensions.Intern
   deleted_at?: boolean
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["teacherProfile"]>
 
 export type TeacherProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1011,6 +1129,7 @@ export type TeacherProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   deleted_at?: boolean
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["teacherProfile"]>
 
 export type TeacherProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1031,6 +1150,7 @@ export type TeacherProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   deleted_at?: boolean
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["teacherProfile"]>
 
 export type TeacherProfileSelectScalar = {
@@ -1055,14 +1175,17 @@ export type TeacherProfileOmit<ExtArgs extends runtime.Types.Extensions.Internal
 export type TeacherProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type TeacherProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type TeacherProfileIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $TeacherProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1070,6 +1193,7 @@ export type $TeacherProfilePayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     center: Prisma.$CenterPayload<ExtArgs>
     branch: Prisma.$BranchPayload<ExtArgs>
+    user: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1483,6 +1607,7 @@ export interface Prisma__TeacherProfileClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   center<T extends Prisma.CenterDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CenterDefaultArgs<ExtArgs>>): Prisma.Prisma__CenterClient<runtime.Types.Result.GetResult<Prisma.$CenterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

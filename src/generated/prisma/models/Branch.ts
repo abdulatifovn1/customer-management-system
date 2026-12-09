@@ -259,6 +259,8 @@ export type BranchWhereInput = {
   groups?: Prisma.GroupListRelationFilter
   studentProfiles?: Prisma.StudentProfileListRelationFilter
   studentGroups?: Prisma.StudentGroupListRelationFilter
+  adminProfiles?: Prisma.AdminProfileListRelationFilter
+  users?: Prisma.UserListRelationFilter
 }
 
 export type BranchOrderByWithRelationInput = {
@@ -278,6 +280,8 @@ export type BranchOrderByWithRelationInput = {
   groups?: Prisma.GroupOrderByRelationAggregateInput
   studentProfiles?: Prisma.StudentProfileOrderByRelationAggregateInput
   studentGroups?: Prisma.StudentGroupOrderByRelationAggregateInput
+  adminProfiles?: Prisma.AdminProfileOrderByRelationAggregateInput
+  users?: Prisma.UserOrderByRelationAggregateInput
 }
 
 export type BranchWhereUniqueInput = Prisma.AtLeast<{
@@ -302,6 +306,8 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   groups?: Prisma.GroupListRelationFilter
   studentProfiles?: Prisma.StudentProfileListRelationFilter
   studentGroups?: Prisma.StudentGroupListRelationFilter
+  adminProfiles?: Prisma.AdminProfileListRelationFilter
+  users?: Prisma.UserListRelationFilter
 }, "id" | "name_center_id" | "phone_center_id">
 
 export type BranchOrderByWithAggregationInput = {
@@ -351,6 +357,8 @@ export type BranchCreateInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateInput = {
@@ -369,6 +377,8 @@ export type BranchUncheckedCreateInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUpdateInput = {
@@ -386,6 +396,8 @@ export type BranchUpdateInput = {
   groups?: Prisma.GroupUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateInput = {
@@ -404,6 +416,8 @@ export type BranchUncheckedUpdateInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateManyInput = {
@@ -506,6 +520,11 @@ export type BranchSumOrderByAggregateInput = {
   center_id?: Prisma.SortOrder
 }
 
+export type BranchNullableScalarRelationFilter = {
+  is?: Prisma.BranchWhereInput | null
+  isNot?: Prisma.BranchWhereInput | null
+}
+
 export type BranchScalarRelationFilter = {
   is?: Prisma.BranchWhereInput
   isNot?: Prisma.BranchWhereInput
@@ -551,6 +570,38 @@ export type BranchUncheckedUpdateManyWithoutCenterNestedInput = {
   update?: Prisma.BranchUpdateWithWhereUniqueWithoutCenterInput | Prisma.BranchUpdateWithWhereUniqueWithoutCenterInput[]
   updateMany?: Prisma.BranchUpdateManyWithWhereWithoutCenterInput | Prisma.BranchUpdateManyWithWhereWithoutCenterInput[]
   deleteMany?: Prisma.BranchScalarWhereInput | Prisma.BranchScalarWhereInput[]
+}
+
+export type BranchCreateNestedOneWithoutUsersInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutUsersInput, Prisma.BranchUncheckedCreateWithoutUsersInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutUsersInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneWithoutUsersNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutUsersInput, Prisma.BranchUncheckedCreateWithoutUsersInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutUsersInput
+  upsert?: Prisma.BranchUpsertWithoutUsersInput
+  disconnect?: Prisma.BranchWhereInput | boolean
+  delete?: Prisma.BranchWhereInput | boolean
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutUsersInput, Prisma.BranchUpdateWithoutUsersInput>, Prisma.BranchUncheckedUpdateWithoutUsersInput>
+}
+
+export type BranchCreateNestedOneWithoutAdminProfilesInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutAdminProfilesInput, Prisma.BranchUncheckedCreateWithoutAdminProfilesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutAdminProfilesInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneWithoutAdminProfilesNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutAdminProfilesInput, Prisma.BranchUncheckedCreateWithoutAdminProfilesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutAdminProfilesInput
+  upsert?: Prisma.BranchUpsertWithoutAdminProfilesInput
+  disconnect?: Prisma.BranchWhereInput | boolean
+  delete?: Prisma.BranchWhereInput | boolean
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutAdminProfilesInput, Prisma.BranchUpdateWithoutAdminProfilesInput>, Prisma.BranchUncheckedUpdateWithoutAdminProfilesInput>
 }
 
 export type BranchCreateNestedOneWithoutRoomsInput = {
@@ -651,6 +702,8 @@ export type BranchCreateWithoutCenterInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutCenterInput = {
@@ -668,6 +721,8 @@ export type BranchUncheckedCreateWithoutCenterInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutCenterInput = {
@@ -711,6 +766,186 @@ export type BranchScalarWhereInput = {
   deleted_at?: Prisma.DateTimeNullableFilter<"Branch"> | Date | string | null
 }
 
+export type BranchCreateWithoutUsersInput = {
+  name: string
+  phone: string
+  address: string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center: Prisma.CenterCreateNestedOneWithoutBranchesInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
+  teacherProfiles?: Prisma.TeacherProfileCreateNestedManyWithoutBranchInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutBranchInput
+  groups?: Prisma.GroupCreateNestedManyWithoutBranchInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutBranchInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutUsersInput = {
+  id?: number
+  center_id: number
+  name: string
+  phone: string
+  address: string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutBranchInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutBranchInput
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutBranchInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutUsersInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutUsersInput, Prisma.BranchUncheckedCreateWithoutUsersInput>
+}
+
+export type BranchUpsertWithoutUsersInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutUsersInput, Prisma.BranchUncheckedUpdateWithoutUsersInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutUsersInput, Prisma.BranchUncheckedCreateWithoutUsersInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutUsersInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutUsersInput, Prisma.BranchUncheckedUpdateWithoutUsersInput>
+}
+
+export type BranchUpdateWithoutUsersInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneRequiredWithoutBranchesNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUpdateManyWithoutBranchNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutBranchNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutBranchNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutBranchNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutUsersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedUpdateManyWithoutBranchNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutBranchNestedInput
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutBranchNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutBranchNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutAdminProfilesInput = {
+  name: string
+  phone: string
+  address: string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center: Prisma.CenterCreateNestedOneWithoutBranchesInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutBranchInput
+  teacherProfiles?: Prisma.TeacherProfileCreateNestedManyWithoutBranchInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutBranchInput
+  groups?: Prisma.GroupCreateNestedManyWithoutBranchInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutBranchInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutAdminProfilesInput = {
+  id?: number
+  center_id: number
+  name: string
+  phone: string
+  address: string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutBranchInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutBranchInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutBranchInput
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutBranchInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutAdminProfilesInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutAdminProfilesInput, Prisma.BranchUncheckedCreateWithoutAdminProfilesInput>
+}
+
+export type BranchUpsertWithoutAdminProfilesInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutAdminProfilesInput, Prisma.BranchUncheckedUpdateWithoutAdminProfilesInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutAdminProfilesInput, Prisma.BranchUncheckedCreateWithoutAdminProfilesInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutAdminProfilesInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutAdminProfilesInput, Prisma.BranchUncheckedUpdateWithoutAdminProfilesInput>
+}
+
+export type BranchUpdateWithoutAdminProfilesInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneRequiredWithoutBranchesNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutBranchNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUpdateManyWithoutBranchNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutBranchNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutBranchNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutBranchNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutAdminProfilesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutBranchNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedUpdateManyWithoutBranchNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutBranchNestedInput
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutBranchNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutBranchNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
+}
+
 export type BranchCreateWithoutRoomsInput = {
   name: string
   phone: string
@@ -725,6 +960,8 @@ export type BranchCreateWithoutRoomsInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutRoomsInput = {
@@ -742,6 +979,8 @@ export type BranchUncheckedCreateWithoutRoomsInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutRoomsInput = {
@@ -774,6 +1013,8 @@ export type BranchUpdateWithoutRoomsInput = {
   groups?: Prisma.GroupUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutRoomsInput = {
@@ -791,6 +1032,8 @@ export type BranchUncheckedUpdateWithoutRoomsInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutTeacherProfilesInput = {
@@ -807,6 +1050,8 @@ export type BranchCreateWithoutTeacherProfilesInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutTeacherProfilesInput = {
@@ -824,6 +1069,8 @@ export type BranchUncheckedCreateWithoutTeacherProfilesInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutTeacherProfilesInput = {
@@ -856,6 +1103,8 @@ export type BranchUpdateWithoutTeacherProfilesInput = {
   groups?: Prisma.GroupUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutTeacherProfilesInput = {
@@ -873,6 +1122,8 @@ export type BranchUncheckedUpdateWithoutTeacherProfilesInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutTeacherGroupsInput = {
@@ -889,6 +1140,8 @@ export type BranchCreateWithoutTeacherGroupsInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutTeacherGroupsInput = {
@@ -906,6 +1159,8 @@ export type BranchUncheckedCreateWithoutTeacherGroupsInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutTeacherGroupsInput = {
@@ -938,6 +1193,8 @@ export type BranchUpdateWithoutTeacherGroupsInput = {
   groups?: Prisma.GroupUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutTeacherGroupsInput = {
@@ -955,6 +1212,8 @@ export type BranchUncheckedUpdateWithoutTeacherGroupsInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutGroupsInput = {
@@ -971,6 +1230,8 @@ export type BranchCreateWithoutGroupsInput = {
   teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutGroupsInput = {
@@ -988,6 +1249,8 @@ export type BranchUncheckedCreateWithoutGroupsInput = {
   teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutGroupsInput = {
@@ -1020,6 +1283,8 @@ export type BranchUpdateWithoutGroupsInput = {
   teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutGroupsInput = {
@@ -1037,6 +1302,8 @@ export type BranchUncheckedUpdateWithoutGroupsInput = {
   teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutStudentProfilesInput = {
@@ -1053,6 +1320,8 @@ export type BranchCreateWithoutStudentProfilesInput = {
   teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutBranchInput
   groups?: Prisma.GroupCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutStudentProfilesInput = {
@@ -1070,6 +1339,8 @@ export type BranchUncheckedCreateWithoutStudentProfilesInput = {
   teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutBranchInput
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutStudentProfilesInput = {
@@ -1102,6 +1373,8 @@ export type BranchUpdateWithoutStudentProfilesInput = {
   teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutBranchNestedInput
   groups?: Prisma.GroupUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutStudentProfilesInput = {
@@ -1119,6 +1392,8 @@ export type BranchUncheckedUpdateWithoutStudentProfilesInput = {
   teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutBranchNestedInput
   groups?: Prisma.GroupUncheckedUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutStudentGroupsInput = {
@@ -1135,6 +1410,8 @@ export type BranchCreateWithoutStudentGroupsInput = {
   teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutBranchInput
   groups?: Prisma.GroupCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutStudentGroupsInput = {
@@ -1152,6 +1429,8 @@ export type BranchUncheckedCreateWithoutStudentGroupsInput = {
   teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutBranchInput
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutBranchInput
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutBranchInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutBranchInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutStudentGroupsInput = {
@@ -1184,6 +1463,8 @@ export type BranchUpdateWithoutStudentGroupsInput = {
   teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutBranchNestedInput
   groups?: Prisma.GroupUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutStudentGroupsInput = {
@@ -1201,6 +1482,8 @@ export type BranchUncheckedUpdateWithoutStudentGroupsInput = {
   teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutBranchNestedInput
   groups?: Prisma.GroupUncheckedUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateManyCenterInput = {
@@ -1228,6 +1511,8 @@ export type BranchUpdateWithoutCenterInput = {
   groups?: Prisma.GroupUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutCenterInput = {
@@ -1245,6 +1530,8 @@ export type BranchUncheckedUpdateWithoutCenterInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutBranchNestedInput
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutBranchNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutBranchNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutBranchNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateManyWithoutCenterInput = {
@@ -1270,6 +1557,8 @@ export type BranchCountOutputType = {
   groups: number
   studentProfiles: number
   studentGroups: number
+  adminProfiles: number
+  users: number
 }
 
 export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1279,6 +1568,8 @@ export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   groups?: boolean | BranchCountOutputTypeCountGroupsArgs
   studentProfiles?: boolean | BranchCountOutputTypeCountStudentProfilesArgs
   studentGroups?: boolean | BranchCountOutputTypeCountStudentGroupsArgs
+  adminProfiles?: boolean | BranchCountOutputTypeCountAdminProfilesArgs
+  users?: boolean | BranchCountOutputTypeCountUsersArgs
 }
 
 /**
@@ -1333,6 +1624,20 @@ export type BranchCountOutputTypeCountStudentGroupsArgs<ExtArgs extends runtime.
   where?: Prisma.StudentGroupWhereInput
 }
 
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountAdminProfilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdminProfileWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserWhereInput
+}
+
 
 export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1351,6 +1656,8 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   groups?: boolean | Prisma.Branch$groupsArgs<ExtArgs>
   studentProfiles?: boolean | Prisma.Branch$studentProfilesArgs<ExtArgs>
   studentGroups?: boolean | Prisma.Branch$studentGroupsArgs<ExtArgs>
+  adminProfiles?: boolean | Prisma.Branch$adminProfilesArgs<ExtArgs>
+  users?: boolean | Prisma.Branch$usersArgs<ExtArgs>
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["branch"]>
 
@@ -1401,6 +1708,8 @@ export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   groups?: boolean | Prisma.Branch$groupsArgs<ExtArgs>
   studentProfiles?: boolean | Prisma.Branch$studentProfilesArgs<ExtArgs>
   studentGroups?: boolean | Prisma.Branch$studentGroupsArgs<ExtArgs>
+  adminProfiles?: boolean | Prisma.Branch$adminProfilesArgs<ExtArgs>
+  users?: boolean | Prisma.Branch$usersArgs<ExtArgs>
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BranchIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1420,6 +1729,8 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     groups: Prisma.$GroupPayload<ExtArgs>[]
     studentProfiles: Prisma.$StudentProfilePayload<ExtArgs>[]
     studentGroups: Prisma.$StudentGroupPayload<ExtArgs>[]
+    adminProfiles: Prisma.$AdminProfilePayload<ExtArgs>[]
+    users: Prisma.$UserPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1832,6 +2143,8 @@ export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.T
   groups<T extends Prisma.Branch$groupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$groupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studentProfiles<T extends Prisma.Branch$studentProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$studentProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studentGroups<T extends Prisma.Branch$studentGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$studentGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  adminProfiles<T extends Prisma.Branch$adminProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$adminProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  users<T extends Prisma.Branch$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2412,6 +2725,54 @@ export type Branch$studentGroupsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.StudentGroupScalarFieldEnum | Prisma.StudentGroupScalarFieldEnum[]
+}
+
+/**
+ * Branch.adminProfiles
+ */
+export type Branch$adminProfilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdminProfile
+   */
+  select?: Prisma.AdminProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdminProfile
+   */
+  omit?: Prisma.AdminProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdminProfileInclude<ExtArgs> | null
+  where?: Prisma.AdminProfileWhereInput
+  orderBy?: Prisma.AdminProfileOrderByWithRelationInput | Prisma.AdminProfileOrderByWithRelationInput[]
+  cursor?: Prisma.AdminProfileWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdminProfileScalarFieldEnum | Prisma.AdminProfileScalarFieldEnum[]
+}
+
+/**
+ * Branch.users
+ */
+export type Branch$usersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+  orderBy?: Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[]
+  cursor?: Prisma.UserWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
 }
 
 /**
