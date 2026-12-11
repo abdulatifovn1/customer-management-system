@@ -1,14 +1,36 @@
+import { ConfigModule } from '@nestjs/config'
 import { Module } from '@nestjs/common';
 import { PrismaModule } from './core/database/prisma.module.js';
 import { UserSeederService } from './core/seed/user-seeder.service.js';
 import { UserCredentialsService } from './common/utils/credentials.utils.js';
+import { AuthModule } from './modules/auth/auth.module.js';
+import { APP_GUARD } from '@nestjs/core';
+import { AuthGuard } from './common/guards/auth.guard.js';
+import { RolesGuard } from './common/guards/roles.guard.js';
+import { TenantGuard } from './common/guards/tenant.guard.js';
 
 
 @Module({
-  imports: [PrismaModule],
+  imports: [
+    ConfigModule.forRoot({isGlobal:true}),
+    PrismaModule,
+    AuthModule,
+  ],
   providers: [
     UserSeederService,
     UserCredentialsService,
+    {
+      provide : APP_GUARD,
+      useClass : AuthGuard,
+    },
+    {
+      provide : APP_GUARD,
+      useClass : RolesGuard,
+    },
+    {
+      provide : APP_GUARD,
+      useClass : TenantGuard,
+    },
   ]
 })
 export class AppModule {}

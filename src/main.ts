@@ -1,5 +1,7 @@
+import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
+import { ValidationPipe } from '@nestjs/common'
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
@@ -7,6 +9,12 @@ async function bootstrap() {
 
     app.setGlobalPrefix('api/v1')
     
+    app.useGlobalPipes(new ValidationPipe({
+        whitelist:true,
+        transform:true,
+        forbidNonWhitelisted: true
+    }))
+
     const config = new DocumentBuilder()
         .setTitle('Educational Center ERP API')
         .setDescription('Multi-tenant educational center management system')
