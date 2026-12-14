@@ -26,7 +26,7 @@ export class AuthController {
 
     @Get('me')
     @ApiOperation({
-        summary : `Allowed roles🔒: ${Role.superadmin}, ${Role.center_owner}, ${Role.branch_admin}, ${Role.admin}, ${Role.teacher}, ${Role.student  }`,
+        summary : `Allowed roles✅: ${Role.superadmin}, ${Role.center_owner}, ${Role.branch_admin}, ${Role.admin}, ${Role.teacher}, ${Role.student  }`,
         description : 'Get current authenticated profile 👤',
     })
     @ApiBearerAuth()
@@ -36,7 +36,7 @@ export class AuthController {
 
     @Patch('change-password')
     @ApiOperation({
-        summary : `Allowed roles🔒: ${Role.superadmin}, ${Role.center_owner}, ${Role.branch_admin}, ${Role.admin}, ${Role.teacher}, ${Role.student  }`,
+        summary : `Allowed roles✅: ${Role.superadmin}, ${Role.center_owner}, ${Role.branch_admin}, ${Role.admin}, ${Role.teacher}, ${Role.student  }`,
     })
     @ApiBearerAuth()
     async changePassword(

@@ -8,6 +8,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { AuthGuard } from './common/guards/auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { TenantGuard } from './common/guards/tenant.guard.js';
+import { CentersModule } from './modules/centers/centers.module.js';
 
 
 @Module({
@@ -15,6 +16,7 @@ import { TenantGuard } from './common/guards/tenant.guard.js';
     ConfigModule.forRoot({isGlobal:true}),
     PrismaModule,
     AuthModule,
+    CentersModule,
   ],
   providers: [
     UserSeederService,

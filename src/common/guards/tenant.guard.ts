@@ -30,7 +30,7 @@ export class TenantGuard implements CanActivate {
         const rawHeaderBranchId = req.headers['x-branch-id']
         const headerBranchId = rawHeaderBranchId ? Number(rawHeaderBranchId) : undefined
 
-        if (headerBranchId && (Number.isInteger(headerBranchId) || headerBranchId <= 0)){
+        if (headerBranchId && (!Number.isInteger(headerBranchId) || headerBranchId <= 0)){
             throw new BadRequestException('Invalid x-branch-id header')
         }
 
