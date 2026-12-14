@@ -9,6 +9,8 @@ import { AuthGuard } from './common/guards/auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { TenantGuard } from './common/guards/tenant.guard.js';
 import { CentersModule } from './modules/centers/centers.module.js';
+import { UploadsModule } from './modules/uploads/uploads.module.js';
+import { BranchesModule } from './modules/branches/branches.module.js';
 
 
 @Module({
@@ -17,6 +19,8 @@ import { CentersModule } from './modules/centers/centers.module.js';
     PrismaModule,
     AuthModule,
     CentersModule,
+    BranchesModule,
+    UploadsModule,
   ],
   providers: [
     UserSeederService,
