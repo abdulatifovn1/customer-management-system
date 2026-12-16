@@ -12,6 +12,7 @@ import { CentersModule } from './modules/centers/centers.module.js';
 import { UploadsModule } from './modules/uploads/uploads.module.js';
 import { BranchesModule } from './modules/branches/branches.module.js';
 import { StaffModule } from './modules/staff/staff.module.js';
+import { RoomsModule } from './modules/rooms/rooms.module.js';
 
 
 @Module({
@@ -23,6 +24,7 @@ import { StaffModule } from './modules/staff/staff.module.js';
     BranchesModule,
     UploadsModule,
     StaffModule,
+    RoomsModule,
   ],
   providers: [
     UserSeederService,
