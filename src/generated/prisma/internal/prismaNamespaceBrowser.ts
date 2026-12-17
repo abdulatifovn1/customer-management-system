@@ -189,6 +189,7 @@ export const TeacherProfileScalarFieldEnum = {
   fullname: 'fullname',
   phone: 'phone',
   email: 'email',
+  telegram: 'telegram',
   birth_date: 'birth_date',
   gender: 'gender',
   photo: 'photo',

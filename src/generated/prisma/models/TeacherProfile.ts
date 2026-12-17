@@ -50,6 +50,7 @@ export type TeacherProfileMinAggregateOutputType = {
   fullname: string | null
   phone: string | null
   email: string | null
+  telegram: string | null
   birth_date: Date | null
   gender: $Enums.Gender | null
   photo: string | null
@@ -68,6 +69,7 @@ export type TeacherProfileMaxAggregateOutputType = {
   fullname: string | null
   phone: string | null
   email: string | null
+  telegram: string | null
   birth_date: Date | null
   gender: $Enums.Gender | null
   photo: string | null
@@ -86,6 +88,7 @@ export type TeacherProfileCountAggregateOutputType = {
   fullname: number
   phone: number
   email: number
+  telegram: number
   birth_date: number
   gender: number
   photo: number
@@ -122,6 +125,7 @@ export type TeacherProfileMinAggregateInputType = {
   fullname?: true
   phone?: true
   email?: true
+  telegram?: true
   birth_date?: true
   gender?: true
   photo?: true
@@ -140,6 +144,7 @@ export type TeacherProfileMaxAggregateInputType = {
   fullname?: true
   phone?: true
   email?: true
+  telegram?: true
   birth_date?: true
   gender?: true
   photo?: true
@@ -158,6 +163,7 @@ export type TeacherProfileCountAggregateInputType = {
   fullname?: true
   phone?: true
   email?: true
+  telegram?: true
   birth_date?: true
   gender?: true
   photo?: true
@@ -263,6 +269,7 @@ export type TeacherProfileGroupByOutputType = {
   fullname: string
   phone: string
   email: string | null
+  telegram: string | null
   birth_date: Date
   gender: $Enums.Gender
   photo: string | null
@@ -304,6 +311,7 @@ export type TeacherProfileWhereInput = {
   fullname?: Prisma.StringFilter<"TeacherProfile"> | string
   phone?: Prisma.StringFilter<"TeacherProfile"> | string
   email?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
+  telegram?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
   birth_date?: Prisma.DateTimeFilter<"TeacherProfile"> | Date | string
   gender?: Prisma.EnumGenderFilter<"TeacherProfile"> | $Enums.Gender
   photo?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
@@ -325,6 +333,7 @@ export type TeacherProfileOrderByWithRelationInput = {
   fullname?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegram?: Prisma.SortOrderInput | Prisma.SortOrder
   birth_date?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   photo?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -350,6 +359,7 @@ export type TeacherProfileWhereUniqueInput = Prisma.AtLeast<{
   fullname?: Prisma.StringFilter<"TeacherProfile"> | string
   phone?: Prisma.StringFilter<"TeacherProfile"> | string
   email?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
+  telegram?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
   birth_date?: Prisma.DateTimeFilter<"TeacherProfile"> | Date | string
   gender?: Prisma.EnumGenderFilter<"TeacherProfile"> | $Enums.Gender
   photo?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
@@ -371,6 +381,7 @@ export type TeacherProfileOrderByWithAggregationInput = {
   fullname?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegram?: Prisma.SortOrderInput | Prisma.SortOrder
   birth_date?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   photo?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -397,6 +408,7 @@ export type TeacherProfileScalarWhereWithAggregatesInput = {
   fullname?: Prisma.StringWithAggregatesFilter<"TeacherProfile"> | string
   phone?: Prisma.StringWithAggregatesFilter<"TeacherProfile"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"TeacherProfile"> | string | null
+  telegram?: Prisma.StringNullableWithAggregatesFilter<"TeacherProfile"> | string | null
   birth_date?: Prisma.DateTimeWithAggregatesFilter<"TeacherProfile"> | Date | string
   gender?: Prisma.EnumGenderWithAggregatesFilter<"TeacherProfile"> | $Enums.Gender
   photo?: Prisma.StringNullableWithAggregatesFilter<"TeacherProfile"> | string | null
@@ -411,6 +423,7 @@ export type TeacherProfileCreateInput = {
   fullname: string
   phone: string
   email?: string | null
+  telegram?: string | null
   birth_date: Date | string
   gender: $Enums.Gender
   photo?: string | null
@@ -432,6 +445,7 @@ export type TeacherProfileUncheckedCreateInput = {
   fullname: string
   phone: string
   email?: string | null
+  telegram?: string | null
   birth_date: Date | string
   gender: $Enums.Gender
   photo?: string | null
@@ -446,6 +460,7 @@ export type TeacherProfileUpdateInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -467,6 +482,7 @@ export type TeacherProfileUncheckedUpdateInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -485,6 +501,7 @@ export type TeacherProfileCreateManyInput = {
   fullname: string
   phone: string
   email?: string | null
+  telegram?: string | null
   birth_date: Date | string
   gender: $Enums.Gender
   photo?: string | null
@@ -499,6 +516,7 @@ export type TeacherProfileUpdateManyMutationInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -517,6 +535,7 @@ export type TeacherProfileUncheckedUpdateManyInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -555,6 +574,7 @@ export type TeacherProfileCountOrderByAggregateInput = {
   fullname?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  telegram?: Prisma.SortOrder
   birth_date?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   photo?: Prisma.SortOrder
@@ -581,6 +601,7 @@ export type TeacherProfileMaxOrderByAggregateInput = {
   fullname?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  telegram?: Prisma.SortOrder
   birth_date?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   photo?: Prisma.SortOrder
@@ -599,6 +620,7 @@ export type TeacherProfileMinOrderByAggregateInput = {
   fullname?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  telegram?: Prisma.SortOrder
   birth_date?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   photo?: Prisma.SortOrder
@@ -737,6 +759,7 @@ export type TeacherProfileCreateWithoutCenterInput = {
   fullname: string
   phone: string
   email?: string | null
+  telegram?: string | null
   birth_date: Date | string
   gender: $Enums.Gender
   photo?: string | null
@@ -756,6 +779,7 @@ export type TeacherProfileUncheckedCreateWithoutCenterInput = {
   fullname: string
   phone: string
   email?: string | null
+  telegram?: string | null
   birth_date: Date | string
   gender: $Enums.Gender
   photo?: string | null
@@ -803,6 +827,7 @@ export type TeacherProfileScalarWhereInput = {
   fullname?: Prisma.StringFilter<"TeacherProfile"> | string
   phone?: Prisma.StringFilter<"TeacherProfile"> | string
   email?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
+  telegram?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
   birth_date?: Prisma.DateTimeFilter<"TeacherProfile"> | Date | string
   gender?: Prisma.EnumGenderFilter<"TeacherProfile"> | $Enums.Gender
   photo?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
@@ -817,6 +842,7 @@ export type TeacherProfileCreateWithoutBranchInput = {
   fullname: string
   phone: string
   email?: string | null
+  telegram?: string | null
   birth_date: Date | string
   gender: $Enums.Gender
   photo?: string | null
@@ -836,6 +862,7 @@ export type TeacherProfileUncheckedCreateWithoutBranchInput = {
   fullname: string
   phone: string
   email?: string | null
+  telegram?: string | null
   birth_date: Date | string
   gender: $Enums.Gender
   photo?: string | null
@@ -876,6 +903,7 @@ export type TeacherProfileCreateWithoutUserInput = {
   fullname: string
   phone: string
   email?: string | null
+  telegram?: string | null
   birth_date: Date | string
   gender: $Enums.Gender
   photo?: string | null
@@ -895,6 +923,7 @@ export type TeacherProfileUncheckedCreateWithoutUserInput = {
   fullname: string
   phone: string
   email?: string | null
+  telegram?: string | null
   birth_date: Date | string
   gender: $Enums.Gender
   photo?: string | null
@@ -925,6 +954,7 @@ export type TeacherProfileUpdateWithoutUserInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -944,6 +974,7 @@ export type TeacherProfileUncheckedUpdateWithoutUserInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -961,6 +992,7 @@ export type TeacherProfileCreateManyCenterInput = {
   fullname: string
   phone: string
   email?: string | null
+  telegram?: string | null
   birth_date: Date | string
   gender: $Enums.Gender
   photo?: string | null
@@ -975,6 +1007,7 @@ export type TeacherProfileUpdateWithoutCenterInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -994,6 +1027,7 @@ export type TeacherProfileUncheckedUpdateWithoutCenterInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1011,6 +1045,7 @@ export type TeacherProfileUncheckedUpdateManyWithoutCenterInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1028,6 +1063,7 @@ export type TeacherProfileCreateManyBranchInput = {
   fullname: string
   phone: string
   email?: string | null
+  telegram?: string | null
   birth_date: Date | string
   gender: $Enums.Gender
   photo?: string | null
@@ -1042,6 +1078,7 @@ export type TeacherProfileUpdateWithoutBranchInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1061,6 +1098,7 @@ export type TeacherProfileUncheckedUpdateWithoutBranchInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1078,6 +1116,7 @@ export type TeacherProfileUncheckedUpdateManyWithoutBranchInput = {
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1098,6 +1137,7 @@ export type TeacherProfileSelect<ExtArgs extends runtime.Types.Extensions.Intern
   fullname?: boolean
   phone?: boolean
   email?: boolean
+  telegram?: boolean
   birth_date?: boolean
   gender?: boolean
   photo?: boolean
@@ -1119,6 +1159,7 @@ export type TeacherProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   fullname?: boolean
   phone?: boolean
   email?: boolean
+  telegram?: boolean
   birth_date?: boolean
   gender?: boolean
   photo?: boolean
@@ -1140,6 +1181,7 @@ export type TeacherProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   fullname?: boolean
   phone?: boolean
   email?: boolean
+  telegram?: boolean
   birth_date?: boolean
   gender?: boolean
   photo?: boolean
@@ -1161,6 +1203,7 @@ export type TeacherProfileSelectScalar = {
   fullname?: boolean
   phone?: boolean
   email?: boolean
+  telegram?: boolean
   birth_date?: boolean
   gender?: boolean
   photo?: boolean
@@ -1171,7 +1214,7 @@ export type TeacherProfileSelectScalar = {
   deleted_at?: boolean
 }
 
-export type TeacherProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "center_id" | "branch_id" | "fullname" | "phone" | "email" | "birth_date" | "gender" | "photo" | "coin_balance" | "status" | "created_at" | "updated_at" | "deleted_at", ExtArgs["result"]["teacherProfile"]>
+export type TeacherProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "center_id" | "branch_id" | "fullname" | "phone" | "email" | "telegram" | "birth_date" | "gender" | "photo" | "coin_balance" | "status" | "created_at" | "updated_at" | "deleted_at", ExtArgs["result"]["teacherProfile"]>
 export type TeacherProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -1203,6 +1246,7 @@ export type $TeacherProfilePayload<ExtArgs extends runtime.Types.Extensions.Inte
     fullname: string
     phone: string
     email: string | null
+    telegram: string | null
     birth_date: Date
     gender: $Enums.Gender
     photo: string | null
@@ -1644,6 +1688,7 @@ export interface TeacherProfileFieldRefs {
   readonly fullname: Prisma.FieldRef<"TeacherProfile", 'String'>
   readonly phone: Prisma.FieldRef<"TeacherProfile", 'String'>
   readonly email: Prisma.FieldRef<"TeacherProfile", 'String'>
+  readonly telegram: Prisma.FieldRef<"TeacherProfile", 'String'>
   readonly birth_date: Prisma.FieldRef<"TeacherProfile", 'DateTime'>
   readonly gender: Prisma.FieldRef<"TeacherProfile", 'Gender'>
   readonly photo: Prisma.FieldRef<"TeacherProfile", 'String'>

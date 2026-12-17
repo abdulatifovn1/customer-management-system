@@ -204,6 +204,7 @@ model TeacherProfile {
     fullname     String
     phone        String
     email        String?
+    telegram     String?
     birth_date   DateTime @db.Date
     gender       Gender
     photo        String?
