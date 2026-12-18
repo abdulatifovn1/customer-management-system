@@ -15,6 +15,7 @@ import { StaffModule } from './modules/staff/staff.module.js';
 import { RoomsModule } from './modules/rooms/rooms.module.js';
 import { CoursesModule } from './modules/courses/courses.module.js';
 import { TeachersModule } from './modules/teachers/teachers.module.js';
+import { GroupsModule } from './modules/groups/groups.module.js';
 
 
 @Module({
@@ -29,6 +30,7 @@ import { TeachersModule } from './modules/teachers/teachers.module.js';
     RoomsModule,
     CoursesModule,
     TeachersModule,
+    GroupsModule,
   ],
   providers: [
     UserSeederService,
