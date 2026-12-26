@@ -310,6 +310,8 @@ export type GroupWhereInput = {
   room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
   teacherGroups?: Prisma.TeacherGroupListRelationFilter
   studentGroups?: Prisma.StudentGroupListRelationFilter
+  lessons?: Prisma.LessonListRelationFilter
+  groupActivityLogs?: Prisma.GroupActivityLogListRelationFilter
 }
 
 export type GroupOrderByWithRelationInput = {
@@ -333,6 +335,8 @@ export type GroupOrderByWithRelationInput = {
   room?: Prisma.RoomOrderByWithRelationInput
   teacherGroups?: Prisma.TeacherGroupOrderByRelationAggregateInput
   studentGroups?: Prisma.StudentGroupOrderByRelationAggregateInput
+  lessons?: Prisma.LessonOrderByRelationAggregateInput
+  groupActivityLogs?: Prisma.GroupActivityLogOrderByRelationAggregateInput
 }
 
 export type GroupWhereUniqueInput = Prisma.AtLeast<{
@@ -361,6 +365,8 @@ export type GroupWhereUniqueInput = Prisma.AtLeast<{
   room?: Prisma.XOR<Prisma.RoomScalarRelationFilter, Prisma.RoomWhereInput>
   teacherGroups?: Prisma.TeacherGroupListRelationFilter
   studentGroups?: Prisma.StudentGroupListRelationFilter
+  lessons?: Prisma.LessonListRelationFilter
+  groupActivityLogs?: Prisma.GroupActivityLogListRelationFilter
 }, "id" | "id_branch_id" | "name_branch_id">
 
 export type GroupOrderByWithAggregationInput = {
@@ -421,6 +427,8 @@ export type GroupCreateInput = {
   room: Prisma.RoomCreateNestedOneWithoutGroupsInput
   teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutGroupInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateInput = {
@@ -440,6 +448,8 @@ export type GroupUncheckedCreateInput = {
   deleted_at?: Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutGroupInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUpdateInput = {
@@ -458,6 +468,8 @@ export type GroupUpdateInput = {
   room?: Prisma.RoomUpdateOneRequiredWithoutGroupsNestedInput
   teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutGroupNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateInput = {
@@ -477,6 +489,8 @@ export type GroupUncheckedUpdateInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutGroupNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateManyInput = {
@@ -830,6 +844,34 @@ export type GroupUpdateOneRequiredWithoutStudentGroupsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutStudentGroupsInput, Prisma.GroupUpdateWithoutStudentGroupsInput>, Prisma.GroupUncheckedUpdateWithoutStudentGroupsInput>
 }
 
+export type GroupCreateNestedOneWithoutLessonsInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutLessonsInput, Prisma.GroupUncheckedCreateWithoutLessonsInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutLessonsInput
+  connect?: Prisma.GroupWhereUniqueInput
+}
+
+export type GroupUpdateOneRequiredWithoutLessonsNestedInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutLessonsInput, Prisma.GroupUncheckedCreateWithoutLessonsInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutLessonsInput
+  upsert?: Prisma.GroupUpsertWithoutLessonsInput
+  connect?: Prisma.GroupWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutLessonsInput, Prisma.GroupUpdateWithoutLessonsInput>, Prisma.GroupUncheckedUpdateWithoutLessonsInput>
+}
+
+export type GroupCreateNestedOneWithoutGroupActivityLogsInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutGroupActivityLogsInput, Prisma.GroupUncheckedCreateWithoutGroupActivityLogsInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutGroupActivityLogsInput
+  connect?: Prisma.GroupWhereUniqueInput
+}
+
+export type GroupUpdateOneRequiredWithoutGroupActivityLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutGroupActivityLogsInput, Prisma.GroupUncheckedCreateWithoutGroupActivityLogsInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutGroupActivityLogsInput
+  upsert?: Prisma.GroupUpsertWithoutGroupActivityLogsInput
+  connect?: Prisma.GroupWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutGroupActivityLogsInput, Prisma.GroupUpdateWithoutGroupActivityLogsInput>, Prisma.GroupUncheckedUpdateWithoutGroupActivityLogsInput>
+}
+
 export type GroupCreateWithoutCenterInput = {
   name: string
   lesson_days?: Prisma.GroupCreatelesson_daysInput | $Enums.WeekDay[]
@@ -845,6 +887,8 @@ export type GroupCreateWithoutCenterInput = {
   room: Prisma.RoomCreateNestedOneWithoutGroupsInput
   teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutGroupInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutCenterInput = {
@@ -863,6 +907,8 @@ export type GroupUncheckedCreateWithoutCenterInput = {
   deleted_at?: Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutGroupInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutCenterInput = {
@@ -926,6 +972,8 @@ export type GroupCreateWithoutBranchInput = {
   room: Prisma.RoomCreateNestedOneWithoutGroupsInput
   teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutGroupInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutBranchInput = {
@@ -944,6 +992,8 @@ export type GroupUncheckedCreateWithoutBranchInput = {
   deleted_at?: Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutGroupInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutBranchInput = {
@@ -987,6 +1037,8 @@ export type GroupCreateWithoutRoomInput = {
   course: Prisma.CourseCreateNestedOneWithoutGroupsInput
   teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutGroupInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutRoomInput = {
@@ -1005,6 +1057,8 @@ export type GroupUncheckedCreateWithoutRoomInput = {
   deleted_at?: Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutGroupInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutRoomInput = {
@@ -1048,6 +1102,8 @@ export type GroupCreateWithoutCourseInput = {
   room: Prisma.RoomCreateNestedOneWithoutGroupsInput
   teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutGroupInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutCourseInput = {
@@ -1066,6 +1122,8 @@ export type GroupUncheckedCreateWithoutCourseInput = {
   deleted_at?: Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutGroupInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutCourseInput = {
@@ -1109,6 +1167,8 @@ export type GroupCreateWithoutTeacherGroupsInput = {
   course: Prisma.CourseCreateNestedOneWithoutGroupsInput
   room: Prisma.RoomCreateNestedOneWithoutGroupsInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutTeacherGroupsInput = {
@@ -1127,6 +1187,8 @@ export type GroupUncheckedCreateWithoutTeacherGroupsInput = {
   updated_at?: Date | string
   deleted_at?: Date | string | null
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutTeacherGroupsInput = {
@@ -1160,6 +1222,8 @@ export type GroupUpdateWithoutTeacherGroupsInput = {
   course?: Prisma.CourseUpdateOneRequiredWithoutGroupsNestedInput
   room?: Prisma.RoomUpdateOneRequiredWithoutGroupsNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutTeacherGroupsInput = {
@@ -1178,6 +1242,8 @@ export type GroupUncheckedUpdateWithoutTeacherGroupsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutStudentGroupsInput = {
@@ -1195,6 +1261,8 @@ export type GroupCreateWithoutStudentGroupsInput = {
   course: Prisma.CourseCreateNestedOneWithoutGroupsInput
   room: Prisma.RoomCreateNestedOneWithoutGroupsInput
   teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutStudentGroupsInput = {
@@ -1213,6 +1281,8 @@ export type GroupUncheckedCreateWithoutStudentGroupsInput = {
   updated_at?: Date | string
   deleted_at?: Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutStudentGroupsInput = {
@@ -1246,6 +1316,8 @@ export type GroupUpdateWithoutStudentGroupsInput = {
   course?: Prisma.CourseUpdateOneRequiredWithoutGroupsNestedInput
   room?: Prisma.RoomUpdateOneRequiredWithoutGroupsNestedInput
   teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutStudentGroupsInput = {
@@ -1264,6 +1336,196 @@ export type GroupUncheckedUpdateWithoutStudentGroupsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupCreateWithoutLessonsInput = {
+  name: string
+  lesson_days?: Prisma.GroupCreatelesson_daysInput | $Enums.WeekDay[]
+  start_time: string
+  duration_min: number
+  start_date: Date | string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center: Prisma.CenterCreateNestedOneWithoutGroupsInput
+  branch: Prisma.BranchCreateNestedOneWithoutGroupsInput
+  course: Prisma.CourseCreateNestedOneWithoutGroupsInput
+  room: Prisma.RoomCreateNestedOneWithoutGroupsInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutGroupInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutGroupInput
+}
+
+export type GroupUncheckedCreateWithoutLessonsInput = {
+  id?: number
+  center_id: number
+  branch_id: number
+  course_id: number
+  name: string
+  room_id: number
+  lesson_days?: Prisma.GroupCreatelesson_daysInput | $Enums.WeekDay[]
+  start_time: string
+  duration_min: number
+  start_date: Date | string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutGroupInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutGroupInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutGroupInput
+}
+
+export type GroupCreateOrConnectWithoutLessonsInput = {
+  where: Prisma.GroupWhereUniqueInput
+  create: Prisma.XOR<Prisma.GroupCreateWithoutLessonsInput, Prisma.GroupUncheckedCreateWithoutLessonsInput>
+}
+
+export type GroupUpsertWithoutLessonsInput = {
+  update: Prisma.XOR<Prisma.GroupUpdateWithoutLessonsInput, Prisma.GroupUncheckedUpdateWithoutLessonsInput>
+  create: Prisma.XOR<Prisma.GroupCreateWithoutLessonsInput, Prisma.GroupUncheckedCreateWithoutLessonsInput>
+  where?: Prisma.GroupWhereInput
+}
+
+export type GroupUpdateToOneWithWhereWithoutLessonsInput = {
+  where?: Prisma.GroupWhereInput
+  data: Prisma.XOR<Prisma.GroupUpdateWithoutLessonsInput, Prisma.GroupUncheckedUpdateWithoutLessonsInput>
+}
+
+export type GroupUpdateWithoutLessonsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  lesson_days?: Prisma.GroupUpdatelesson_daysInput | $Enums.WeekDay[]
+  start_time?: Prisma.StringFieldUpdateOperationsInput | string
+  duration_min?: Prisma.IntFieldUpdateOperationsInput | number
+  start_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneRequiredWithoutGroupsNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutGroupsNestedInput
+  course?: Prisma.CourseUpdateOneRequiredWithoutGroupsNestedInput
+  room?: Prisma.RoomUpdateOneRequiredWithoutGroupsNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutGroupNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupUncheckedUpdateWithoutLessonsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  branch_id?: Prisma.IntFieldUpdateOperationsInput | number
+  course_id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  room_id?: Prisma.IntFieldUpdateOperationsInput | number
+  lesson_days?: Prisma.GroupUpdatelesson_daysInput | $Enums.WeekDay[]
+  start_time?: Prisma.StringFieldUpdateOperationsInput | string
+  duration_min?: Prisma.IntFieldUpdateOperationsInput | number
+  start_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutGroupNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupCreateWithoutGroupActivityLogsInput = {
+  name: string
+  lesson_days?: Prisma.GroupCreatelesson_daysInput | $Enums.WeekDay[]
+  start_time: string
+  duration_min: number
+  start_date: Date | string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center: Prisma.CenterCreateNestedOneWithoutGroupsInput
+  branch: Prisma.BranchCreateNestedOneWithoutGroupsInput
+  course: Prisma.CourseCreateNestedOneWithoutGroupsInput
+  room: Prisma.RoomCreateNestedOneWithoutGroupsInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutGroupInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutGroupInput
+}
+
+export type GroupUncheckedCreateWithoutGroupActivityLogsInput = {
+  id?: number
+  center_id: number
+  branch_id: number
+  course_id: number
+  name: string
+  room_id: number
+  lesson_days?: Prisma.GroupCreatelesson_daysInput | $Enums.WeekDay[]
+  start_time: string
+  duration_min: number
+  start_date: Date | string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutGroupInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutGroupInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutGroupInput
+}
+
+export type GroupCreateOrConnectWithoutGroupActivityLogsInput = {
+  where: Prisma.GroupWhereUniqueInput
+  create: Prisma.XOR<Prisma.GroupCreateWithoutGroupActivityLogsInput, Prisma.GroupUncheckedCreateWithoutGroupActivityLogsInput>
+}
+
+export type GroupUpsertWithoutGroupActivityLogsInput = {
+  update: Prisma.XOR<Prisma.GroupUpdateWithoutGroupActivityLogsInput, Prisma.GroupUncheckedUpdateWithoutGroupActivityLogsInput>
+  create: Prisma.XOR<Prisma.GroupCreateWithoutGroupActivityLogsInput, Prisma.GroupUncheckedCreateWithoutGroupActivityLogsInput>
+  where?: Prisma.GroupWhereInput
+}
+
+export type GroupUpdateToOneWithWhereWithoutGroupActivityLogsInput = {
+  where?: Prisma.GroupWhereInput
+  data: Prisma.XOR<Prisma.GroupUpdateWithoutGroupActivityLogsInput, Prisma.GroupUncheckedUpdateWithoutGroupActivityLogsInput>
+}
+
+export type GroupUpdateWithoutGroupActivityLogsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  lesson_days?: Prisma.GroupUpdatelesson_daysInput | $Enums.WeekDay[]
+  start_time?: Prisma.StringFieldUpdateOperationsInput | string
+  duration_min?: Prisma.IntFieldUpdateOperationsInput | number
+  start_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneRequiredWithoutGroupsNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutGroupsNestedInput
+  course?: Prisma.CourseUpdateOneRequiredWithoutGroupsNestedInput
+  room?: Prisma.RoomUpdateOneRequiredWithoutGroupsNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutGroupNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupUncheckedUpdateWithoutGroupActivityLogsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  branch_id?: Prisma.IntFieldUpdateOperationsInput | number
+  course_id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  room_id?: Prisma.IntFieldUpdateOperationsInput | number
+  lesson_days?: Prisma.GroupUpdatelesson_daysInput | $Enums.WeekDay[]
+  start_time?: Prisma.StringFieldUpdateOperationsInput | string
+  duration_min?: Prisma.IntFieldUpdateOperationsInput | number
+  start_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutGroupNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateManyCenterInput = {
@@ -1297,6 +1559,8 @@ export type GroupUpdateWithoutCenterInput = {
   room?: Prisma.RoomUpdateOneRequiredWithoutGroupsNestedInput
   teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutGroupNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutCenterInput = {
@@ -1315,6 +1579,8 @@ export type GroupUncheckedUpdateWithoutCenterInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutGroupNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateManyWithoutCenterInput = {
@@ -1364,6 +1630,8 @@ export type GroupUpdateWithoutBranchInput = {
   room?: Prisma.RoomUpdateOneRequiredWithoutGroupsNestedInput
   teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutGroupNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutBranchInput = {
@@ -1382,6 +1650,8 @@ export type GroupUncheckedUpdateWithoutBranchInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutGroupNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateManyWithoutBranchInput = {
@@ -1431,6 +1701,8 @@ export type GroupUpdateWithoutRoomInput = {
   course?: Prisma.CourseUpdateOneRequiredWithoutGroupsNestedInput
   teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutGroupNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutRoomInput = {
@@ -1449,6 +1721,8 @@ export type GroupUncheckedUpdateWithoutRoomInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutGroupNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateManyWithoutRoomInput = {
@@ -1498,6 +1772,8 @@ export type GroupUpdateWithoutCourseInput = {
   room?: Prisma.RoomUpdateOneRequiredWithoutGroupsNestedInput
   teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutGroupNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutCourseInput = {
@@ -1516,6 +1792,8 @@ export type GroupUncheckedUpdateWithoutCourseInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutGroupNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutGroupNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutGroupNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateManyWithoutCourseInput = {
@@ -1542,11 +1820,15 @@ export type GroupUncheckedUpdateManyWithoutCourseInput = {
 export type GroupCountOutputType = {
   teacherGroups: number
   studentGroups: number
+  lessons: number
+  groupActivityLogs: number
 }
 
 export type GroupCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   teacherGroups?: boolean | GroupCountOutputTypeCountTeacherGroupsArgs
   studentGroups?: boolean | GroupCountOutputTypeCountStudentGroupsArgs
+  lessons?: boolean | GroupCountOutputTypeCountLessonsArgs
+  groupActivityLogs?: boolean | GroupCountOutputTypeCountGroupActivityLogsArgs
 }
 
 /**
@@ -1573,6 +1855,20 @@ export type GroupCountOutputTypeCountStudentGroupsArgs<ExtArgs extends runtime.T
   where?: Prisma.StudentGroupWhereInput
 }
 
+/**
+ * GroupCountOutputType without action
+ */
+export type GroupCountOutputTypeCountLessonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LessonWhereInput
+}
+
+/**
+ * GroupCountOutputType without action
+ */
+export type GroupCountOutputTypeCountGroupActivityLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupActivityLogWhereInput
+}
+
 
 export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1595,6 +1891,8 @@ export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
   teacherGroups?: boolean | Prisma.Group$teacherGroupsArgs<ExtArgs>
   studentGroups?: boolean | Prisma.Group$studentGroupsArgs<ExtArgs>
+  lessons?: boolean | Prisma.Group$lessonsArgs<ExtArgs>
+  groupActivityLogs?: boolean | Prisma.Group$groupActivityLogsArgs<ExtArgs>
   _count?: boolean | Prisma.GroupCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["group"]>
 
@@ -1665,6 +1963,8 @@ export type GroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   room?: boolean | Prisma.RoomDefaultArgs<ExtArgs>
   teacherGroups?: boolean | Prisma.Group$teacherGroupsArgs<ExtArgs>
   studentGroups?: boolean | Prisma.Group$studentGroupsArgs<ExtArgs>
+  lessons?: boolean | Prisma.Group$lessonsArgs<ExtArgs>
+  groupActivityLogs?: boolean | Prisma.Group$groupActivityLogsArgs<ExtArgs>
   _count?: boolean | Prisma.GroupCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GroupIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1689,6 +1989,8 @@ export type $GroupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     room: Prisma.$RoomPayload<ExtArgs>
     teacherGroups: Prisma.$TeacherGroupPayload<ExtArgs>[]
     studentGroups: Prisma.$StudentGroupPayload<ExtArgs>[]
+    lessons: Prisma.$LessonPayload<ExtArgs>[]
+    groupActivityLogs: Prisma.$GroupActivityLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2105,6 +2407,8 @@ export interface Prisma__GroupClient<T, Null = never, ExtArgs extends runtime.Ty
   room<T extends Prisma.RoomDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoomDefaultArgs<ExtArgs>>): Prisma.Prisma__RoomClient<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   teacherGroups<T extends Prisma.Group$teacherGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$teacherGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studentGroups<T extends Prisma.Group$studentGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$studentGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  lessons<T extends Prisma.Group$lessonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$lessonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  groupActivityLogs<T extends Prisma.Group$groupActivityLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$groupActivityLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupActivityLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2594,6 +2898,54 @@ export type Group$studentGroupsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.StudentGroupScalarFieldEnum | Prisma.StudentGroupScalarFieldEnum[]
+}
+
+/**
+ * Group.lessons
+ */
+export type Group$lessonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Lesson
+   */
+  select?: Prisma.LessonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Lesson
+   */
+  omit?: Prisma.LessonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LessonInclude<ExtArgs> | null
+  where?: Prisma.LessonWhereInput
+  orderBy?: Prisma.LessonOrderByWithRelationInput | Prisma.LessonOrderByWithRelationInput[]
+  cursor?: Prisma.LessonWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LessonScalarFieldEnum | Prisma.LessonScalarFieldEnum[]
+}
+
+/**
+ * Group.groupActivityLogs
+ */
+export type Group$groupActivityLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupActivityLog
+   */
+  select?: Prisma.GroupActivityLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupActivityLog
+   */
+  omit?: Prisma.GroupActivityLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupActivityLogInclude<ExtArgs> | null
+  where?: Prisma.GroupActivityLogWhereInput
+  orderBy?: Prisma.GroupActivityLogOrderByWithRelationInput | Prisma.GroupActivityLogOrderByWithRelationInput[]
+  cursor?: Prisma.GroupActivityLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupActivityLogScalarFieldEnum | Prisma.GroupActivityLogScalarFieldEnum[]
 }
 
 /**

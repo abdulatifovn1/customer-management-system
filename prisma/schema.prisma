@@ -1,6 +1,7 @@
 generator client {
-    provider = "prisma-client"
-    output   = "../src/generated/prisma"
+    provider        = "prisma-client"
+    output          = "../src/generated/prisma"
+    previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
@@ -49,6 +50,19 @@ enum Role {
     student
 }
 
+enum LessonStatus {
+    scheduled
+    completed
+    cancelled
+}
+
+enum AttendanceStatus {
+    present
+    absent
+    late
+    excused
+}
+
 model Center {
     id          Int     @id @default(autoincrement())
     name        String  @unique
@@ -61,16 +75,19 @@ model Center {
     updated_at DateTime  @updatedAt
     deleted_at DateTime?
 
-    branches        Branch[]
-    rooms           Room[]
-    courses         Course[]
-    teacherProfiles TeacherProfile[]
-    teacherGroups   TeacherGroup[]
-    groups          Group[]
-    studentProfiles StudentProfile[]
-    studentGroups   StudentGroup[]
-    adminProfiles   AdminProfile[]
-    users           User[]
+    branches          Branch[]
+    rooms             Room[]
+    courses           Course[]
+    teacherProfiles   TeacherProfile[]
+    teacherGroups     TeacherGroup[]
+    groups            Group[]
+    studentProfiles   StudentProfile[]
+    studentGroups     StudentGroup[]
+    adminProfiles     AdminProfile[]
+    users             User[]
+    lessons           Lesson[]
+    attendances       Attendance[]
+    groupActivityLogs GroupActivityLog[]
 
     @@map("centers")
 }
@@ -87,15 +104,18 @@ model Branch {
     updated_at DateTime  @updatedAt
     deleted_at DateTime?
 
-    center          Center           @relation(fields: [center_id], references: [id])
-    rooms           Room[]
-    teacherProfiles TeacherProfile[]
-    teacherGroups   TeacherGroup[]
-    groups          Group[]
-    studentProfiles StudentProfile[]
-    studentGroups   StudentGroup[]
-    adminProfiles   AdminProfile[]
-    users           User[]
+    center            Center             @relation(fields: [center_id], references: [id])
+    rooms             Room[]
+    teacherProfiles   TeacherProfile[]
+    teacherGroups     TeacherGroup[]
+    groups            Group[]
+    studentProfiles   StudentProfile[]
+    studentGroups     StudentGroup[]
+    adminProfiles     AdminProfile[]
+    users             User[]
+    lessons           Lesson[]
+    attendances       Attendance[]
+    groupActivityLogs GroupActivityLog[]
 
     @@unique([name, center_id])
     @@unique([phone, center_id])
@@ -120,11 +140,15 @@ model User {
     center Center? @relation(fields: [center_id], references: [id])
     branch Branch? @relation(fields: [branch_id], references: [id])
 
-    adminProfile   AdminProfile?
-    teacherProfile TeacherProfile?
-    studentProfile StudentProfile?
-    studentGroups  StudentGroup[]
-    teacherGroups  TeacherGroup[]
+    adminProfile       AdminProfile?
+    teacherProfile     TeacherProfile?
+    studentProfile     StudentProfile?
+    studentGroups      StudentGroup[]
+    teacherGroups      TeacherGroup[]
+    studentAttendances Attendance[]       @relation("StudentAttendances")
+    markedAttendances  Attendance[]       @relation("MarkedAttendances")
+    lessons            Lesson[]
+    groupActivityLogs  GroupActivityLog[]
 
     @@unique([id, center_id])
     @@map("users")
@@ -167,9 +191,10 @@ model Room {
     updated_at DateTime  @updatedAt
     deleted_at DateTime?
 
-    center Center  @relation(fields: [center_id], references: [id])
-    branch Branch  @relation(fields: [branch_id], references: [id])
-    groups Group[]
+    center  Center   @relation(fields: [center_id], references: [id])
+    branch  Branch   @relation(fields: [branch_id], references: [id])
+    groups  Group[]
+    lessons Lesson[]
 
     @@unique([branch_id, name])
     @@map("rooms")
@@ -262,12 +287,14 @@ model Group {
     updated_at DateTime  @updatedAt
     deleted_at DateTime?
 
-    center        Center         @relation(fields: [center_id], references: [id])
-    branch        Branch         @relation(fields: [branch_id], references: [id])
-    course        Course         @relation(fields: [course_id], references: [id])
-    room          Room           @relation(fields: [room_id], references: [id])
-    teacherGroups TeacherGroup[]
-    studentGroups StudentGroup[]
+    center            Center             @relation(fields: [center_id], references: [id])
+    branch            Branch             @relation(fields: [branch_id], references: [id])
+    course            Course             @relation(fields: [course_id], references: [id])
+    room              Room               @relation(fields: [room_id], references: [id])
+    teacherGroups     TeacherGroup[]
+    studentGroups     StudentGroup[]
+    lessons           Lesson[]
+    groupActivityLogs GroupActivityLog[]
 
     @@unique([id, branch_id])
     @@unique([name, branch_id])
@@ -298,7 +325,7 @@ model StudentProfile {
     branch Branch @relation(fields: [branch_id], references: [id])
     user   User   @relation(fields: [user_id], references: [id])
 
-    @@unique([phone, branch_id])
+    @@unique([phone, branch_id], where: { deleted_at: null })
     @@unique([id, branch_id])
     @@map("students_profile")
 }
@@ -329,4 +356,79 @@ model StudentGroup {
 
     @@unique([student_id, group_id])
     @@map("students_group")
+}
+
+model Lesson {
+    id           Int      @id @default(autoincrement())
+    center_id    Int
+    branch_id    Int
+    group_id     Int
+    room_id      Int
+    teacher_id   Int?
+    lesson_date  DateTime @db.Date
+    start_time   String
+    duration_min Int
+    topic        String?
+    note         String?
+
+    status     LessonStatus @default(scheduled)
+    deleted_at DateTime?
+    created_at DateTime     @default(now())
+    updated_at DateTime     @updatedAt
+
+    center      Center       @relation(fields: [center_id], references: [id])
+    branch      Branch       @relation(fields: [branch_id], references: [id])
+    group       Group        @relation(fields: [group_id], references: [id])
+    room        Room         @relation(fields: [room_id], references: [id])
+    teacher     User?        @relation(fields: [teacher_id], references: [id])
+    attendances Attendance[]
+
+    @@index([group_id, lesson_date])
+    @@index([branch_id, lesson_date])
+    @@index([room_id, lesson_date])
+    @@map("lessons")
+}
+
+model Attendance {
+    id         Int              @id @default(autoincrement())
+    center_id  Int
+    branch_id  Int
+    lesson_id  Int
+    student_id Int
+    status     AttendanceStatus
+    note       String?
+    marked_by  Int?
+    
+    created_at DateTime         @default(now())
+    updated_at DateTime         @updatedAt
+
+    center  Center @relation(fields: [center_id], references: [id])
+    branch  Branch @relation(fields: [branch_id], references: [id])
+    lesson  Lesson @relation(fields: [lesson_id], references: [id])
+    student User   @relation("StudentAttendances", fields: [student_id], references: [id])
+    marker  User?  @relation("MarkedAttendances", fields: [marked_by], references: [id])
+
+    @@unique([lesson_id, student_id])
+    @@index([student_id])
+    @@index([lesson_id])
+    @@map("attendances")
+}
+
+model GroupActivityLog {
+    id         Int      @id @default(autoincrement())
+    center_id  Int
+    branch_id  Int
+    group_id   Int
+    user_id    Int
+    action     String
+    meta       Json?
+    created_at DateTime @default(now())
+
+    center Center @relation(fields: [center_id], references: [id])
+    branch Branch @relation(fields: [branch_id], references: [id])
+    group  Group  @relation(fields: [group_id], references: [id])
+    user   User   @relation(fields: [user_id], references: [id])
+
+    @@index([group_id, created_at])
+    @@map("group_activity_logs")
 }

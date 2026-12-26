@@ -5,6 +5,9 @@ import { EnrollmentStatus, Role, Status } from '../../generated/prisma/enums.js'
 import { CreateGroupDto } from './dto/create-group.dto.js';
 import { UpdateGroupDto } from './dto/update-group.dto.js';
 import { AssignTeacherDto } from './dto/assign-teacher.dto.js';
+import { EnrollStudentDto } from './dto/enroll-student.dto.js';
+import { FreezeStudentDto } from './dto/freeze-student.dto.js';
+import { RemoveStudentDto } from './dto/remove-student.dto.js';
 
 @Injectable()
 export class GroupsService {
@@ -765,6 +768,340 @@ export class GroupsService {
         }
     }
 
+    async enrollStudent(user: ActiveUserData, groupId: number, payload: EnrollStudentDto) {
+        return await this.prisma.$transaction(async (tx) => {
+            const lockedGroups = await tx.$queryRaw<{ id: number; status: Status; room_id: number; branch_id: number }[]>`
+                SELECT id, status, room_id, branch_id
+                FROM "groups"
+                WHERE id = ${groupId}
+                  AND center_id = ${user.centerId!}
+                  AND deleted_at IS NULL
+                FOR UPDATE
+            `
+
+            const group = lockedGroups[0]
+            if (!group || (user.activeBranchId && group.branch_id !== user.activeBranchId)) {
+                throw new NotFoundException(`Group with ID ${groupId} not found`)
+            }
+
+            if (group.status !== Status.active) {
+                throw new BadRequestException('Cannot enroll student into an inactive group')
+            }
+
+            const student = await tx.studentProfile.findFirst({
+                where: {
+                    user_id: payload.studentId,
+                    center_id: user.centerId!,
+                    branch_id: group.branch_id,
+                    deleted_at: null,
+                    status: Status.active,
+                },
+                select: {
+                    id: true,
+                    fullname: true,
+                },
+            })
+
+            if (!student) {
+                throw new NotFoundException(`Student with ID ${payload.studentId} not found in this branch`)
+            }
+
+            const existingEnrollment = await tx.studentGroup.findUnique({
+                where: {
+                    student_id_group_id: {
+                        student_id: payload.studentId,
+                        group_id: groupId,
+                    },
+                },
+            })
+
+            if (existingEnrollment && existingEnrollment.deleted_at === null) {
+                throw new ConflictException('Student is already enrolled in this group')
+            }
+
+            const room = await tx.room.findFirst({
+                where: {
+                    id: group.room_id,
+                    center_id: user.centerId!,
+                    branch_id: group.branch_id,
+                    deleted_at: null,
+                },
+                select: { capacity: true, status: true },
+            })
+
+            if (!room || room.status !== Status.active) {
+                throw new ConflictException('Group room is not available')
+            }
+
+            const enrolledCount = await tx.studentGroup.count({
+                where: {
+                    group_id: groupId,
+                    center_id: user.centerId!,
+                    branch_id: group.branch_id,
+                    deleted_at: null,
+                    enrollment_status: {
+                        in: [EnrollmentStatus.active, EnrollmentStatus.trial],
+                    },
+                },
+            })
+
+            if (enrolledCount >= room.capacity) {
+                throw new ConflictException('Group room capacity is full')
+            }
+
+            const enrollmentStatus = payload.enrollmentStatus ?? EnrollmentStatus.active
+            const joinedAt = payload.joinedAt ? new Date(payload.joinedAt) : new Date()
+
+            const enrollment = existingEnrollment
+                ? await tx.studentGroup.update({
+                    where: { id: existingEnrollment.id },
+                    data: {
+                        enrollment_status: enrollmentStatus,
+                        joined_at: joinedAt,
+                        left_at: null,
+                        frozen_from: null,
+                        frozen_until: null,
+                        frozen_reason: null,
+                        discount_percent: payload.discountPercent ?? null,
+                        deleted_at: null,
+                    },
+                })
+                : await tx.studentGroup.create({
+                    data: {
+                        center_id: user.centerId!,
+                        branch_id: group.branch_id,
+                        student_id: payload.studentId,
+                        group_id: groupId,
+                        enrollment_status: enrollmentStatus,
+                        joined_at: joinedAt,
+                        discount_percent: payload.discountPercent,
+                    },
+                })
+
+            await tx.groupActivityLog.create({
+                data: {
+                    center_id: user.centerId!,
+                    branch_id: group.branch_id,
+                    group_id: groupId,
+                    user_id: user.id,
+                    action: 'STUDENT_ENROLLED',
+                    meta: {
+                        studentUserId: payload.studentId,
+                        studentProfileId: student.id,
+                        fullname: student.fullname,
+                        enrollmentStatus,
+                        reEnrolled: Boolean(existingEnrollment),
+                    },
+                },
+            })
+
+            return {
+                message : 'Student succesfully enrolled',
+                enrollment
+            }
+        })
+    }
+
+    async freezeStudent(user: ActiveUserData,groupId: number,studentId: number,payload: FreezeStudentDto,) {
+        const frozenFrom = new Date(payload.frozenFrom)
+        const frozenUntil = new Date(payload.frozenUntil)
+
+        if (frozenUntil < frozenFrom) {
+            throw new BadRequestException('frozenUntil cannot be earlier than frozenFrom')
+        }
+
+        const enrollment = await this.prisma.studentGroup.findFirst({
+            where: {
+                group_id: groupId,
+                student_id: studentId,
+                center_id: user.centerId!,
+                branch_id: user.activeBranchId ?? undefined,
+                deleted_at: null,
+            },
+            include: {
+                user: {
+                    select: {
+                        studentProfile: {
+                            select: {
+                                id: true,
+                                fullname: true,
+                            },
+                        },
+                    },
+                },
+            },
+        })
+
+        if (!enrollment) {
+            throw new NotFoundException(`Enrollment not found for student ${studentId} in group ${groupId}`)
+        }
+
+        if (
+            enrollment.enrollment_status !== EnrollmentStatus.active &&
+            enrollment.enrollment_status !== EnrollmentStatus.trial
+        ) {
+            throw new BadRequestException(`Cannot freeze a student with status "${enrollment.enrollment_status}"`)
+        }
+
+        return await this.prisma.$transaction(async (tx) => {
+            const updatedEnrollment = await tx.studentGroup.update({
+                where: { id: enrollment.id },
+                data: {
+                    enrollment_status: EnrollmentStatus.frozen,
+                    frozen_from: frozenFrom,
+                    frozen_until: frozenUntil,
+                    frozen_reason: payload.frozenReason,
+                },
+            })
+
+            await tx.groupActivityLog.create({
+                data: {
+                    center_id: user.centerId!,
+                    branch_id: enrollment.branch_id,
+                    group_id: groupId,
+                    user_id: user.id,
+                    action: 'STUDENT_FROZEN',
+                    meta: {
+                        studentUserId: studentId,
+                        studentProfileId: enrollment.user.studentProfile?.id ?? null,
+                        fullname: enrollment.user.studentProfile?.fullname ?? null,
+                        previousStatus: enrollment.enrollment_status,
+                        frozenFrom: payload.frozenFrom,
+                        frozenUntil: payload.frozenUntil,
+                        frozenReason: payload.frozenReason ?? null,
+                    },
+                },
+            })
+
+            return updatedEnrollment
+        })
+    }
+
+    async removeStudent(user: ActiveUserData,groupId: number,studentId: number,payload: RemoveStudentDto) {
+        const enrollment = await this.prisma.studentGroup.findFirst({
+            where: {
+                group_id: groupId,
+                student_id: studentId,
+                center_id: user.centerId!,
+                branch_id: user.activeBranchId ?? undefined,
+                deleted_at: null,
+            },
+            include: {
+                user: {
+                    select: {
+                        studentProfile: {
+                            select: {
+                                id: true,
+                                fullname: true,
+                            },
+                        },
+                    },
+                },
+            },
+        })
+
+        if (!enrollment) {
+            throw new NotFoundException(`Enrollment not found for student ${studentId} in group ${groupId}`)
+        }
+
+        const nextStatus = payload.enrollmentStatus ?? EnrollmentStatus.removed
+        const now = new Date()
+
+        await this.prisma.$transaction(async (tx) => {
+            await tx.studentGroup.update({
+                where: { id: enrollment.id },
+                data: {
+                    enrollment_status: nextStatus,
+                    left_at: now,
+                    frozen_from: null,
+                    frozen_until: null,
+                    frozen_reason: null,
+                    deleted_at: now,
+                },
+            })
+
+            await tx.groupActivityLog.create({
+                data: {
+                    center_id: user.centerId!,
+                    branch_id: enrollment.branch_id,
+                    group_id: groupId,
+                    user_id: user.id,
+                    action: 'STUDENT_REMOVED',
+                    meta: {
+                        studentUserId: studentId,
+                        studentProfileId: enrollment.user.studentProfile?.id ?? null,
+                        fullname: enrollment.user.studentProfile?.fullname ?? null,
+                        previousStatus: enrollment.enrollment_status,
+                        newStatus: nextStatus,
+                        reason: payload.reason ?? null,
+                    },
+                },
+            })
+        })
+
+        return {
+            message: 'Student removed from group successfully',
+        }
+    }
+
+    async getGroupHistory(user: ActiveUserData, groupId: number) {
+        const group = await this.prisma.group.findFirst({
+            where: {
+                id: groupId,
+                center_id: user.centerId!,
+                branch_id: user.activeBranchId ?? undefined,
+                deleted_at: null,
+                teacherGroups: user.role === Role.teacher
+                    ? {
+                        some: {
+                            teacher_id: user.id,
+                            deleted_at: null,
+                            status: Status.active,
+                        },
+                    }
+                    : undefined,
+            },
+            select: { id: true },
+        })
+
+        if (!group) {
+            throw new NotFoundException(`Group with ID ${groupId} not found`)
+        }
+
+        const logs = await this.prisma.groupActivityLog.findMany({
+            where: {
+                group_id: groupId,
+                center_id: user.centerId!,
+                branch_id: user.activeBranchId ?? undefined,
+            },
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        login_id: true,
+                        role: true,
+                        adminProfile: {
+                            select: { fullname: true },
+                        },
+                        teacherProfile: {
+                            select: { fullname: true },
+                        },
+                    },
+                },
+            },
+            orderBy: { created_at: 'desc' },
+        })
+
+        return logs.map(({ user: actor, ...log }) => ({
+            ...log,
+            actor: {
+                id: actor.id,
+                login_id: actor.login_id,
+                role: actor.role,
+                fullname: actor.adminProfile?.fullname ?? actor.teacherProfile?.fullname ?? null,
+            },
+        }))
+    }
 
     private toMinutes(time: string) {
         const [hours, minutes] = time.split(':').map(Number)

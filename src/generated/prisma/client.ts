@@ -96,3 +96,18 @@ export type StudentProfile = Prisma.StudentProfileModel
  * 
  */
 export type StudentGroup = Prisma.StudentGroupModel
+/**
+ * Model Lesson
+ * 
+ */
+export type Lesson = Prisma.LessonModel
+/**
+ * Model Attendance
+ * 
+ */
+export type Attendance = Prisma.AttendanceModel
+/**
+ * Model GroupActivityLog
+ * 
+ */
+export type GroupActivityLog = Prisma.GroupActivityLogModel

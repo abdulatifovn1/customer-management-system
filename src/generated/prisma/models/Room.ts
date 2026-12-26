@@ -263,6 +263,7 @@ export type RoomWhereInput = {
   center?: Prisma.XOR<Prisma.CenterScalarRelationFilter, Prisma.CenterWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   groups?: Prisma.GroupListRelationFilter
+  lessons?: Prisma.LessonListRelationFilter
 }
 
 export type RoomOrderByWithRelationInput = {
@@ -278,6 +279,7 @@ export type RoomOrderByWithRelationInput = {
   center?: Prisma.CenterOrderByWithRelationInput
   branch?: Prisma.BranchOrderByWithRelationInput
   groups?: Prisma.GroupOrderByRelationAggregateInput
+  lessons?: Prisma.LessonOrderByRelationAggregateInput
 }
 
 export type RoomWhereUniqueInput = Prisma.AtLeast<{
@@ -297,6 +299,7 @@ export type RoomWhereUniqueInput = Prisma.AtLeast<{
   center?: Prisma.XOR<Prisma.CenterScalarRelationFilter, Prisma.CenterWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   groups?: Prisma.GroupListRelationFilter
+  lessons?: Prisma.LessonListRelationFilter
 }, "id" | "branch_id_name">
 
 export type RoomOrderByWithAggregationInput = {
@@ -341,6 +344,7 @@ export type RoomCreateInput = {
   center: Prisma.CenterCreateNestedOneWithoutRoomsInput
   branch: Prisma.BranchCreateNestedOneWithoutRoomsInput
   groups?: Prisma.GroupCreateNestedManyWithoutRoomInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutRoomInput
 }
 
 export type RoomUncheckedCreateInput = {
@@ -354,6 +358,7 @@ export type RoomUncheckedCreateInput = {
   updated_at?: Date | string
   deleted_at?: Date | string | null
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutRoomInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutRoomInput
 }
 
 export type RoomUpdateInput = {
@@ -366,6 +371,7 @@ export type RoomUpdateInput = {
   center?: Prisma.CenterUpdateOneRequiredWithoutRoomsNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutRoomsNestedInput
   groups?: Prisma.GroupUpdateManyWithoutRoomNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomUncheckedUpdateInput = {
@@ -379,6 +385,7 @@ export type RoomUncheckedUpdateInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   groups?: Prisma.GroupUncheckedUpdateManyWithoutRoomNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomCreateManyInput = {
@@ -582,6 +589,20 @@ export type RoomUpdateOneRequiredWithoutGroupsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RoomUpdateToOneWithWhereWithoutGroupsInput, Prisma.RoomUpdateWithoutGroupsInput>, Prisma.RoomUncheckedUpdateWithoutGroupsInput>
 }
 
+export type RoomCreateNestedOneWithoutLessonsInput = {
+  create?: Prisma.XOR<Prisma.RoomCreateWithoutLessonsInput, Prisma.RoomUncheckedCreateWithoutLessonsInput>
+  connectOrCreate?: Prisma.RoomCreateOrConnectWithoutLessonsInput
+  connect?: Prisma.RoomWhereUniqueInput
+}
+
+export type RoomUpdateOneRequiredWithoutLessonsNestedInput = {
+  create?: Prisma.XOR<Prisma.RoomCreateWithoutLessonsInput, Prisma.RoomUncheckedCreateWithoutLessonsInput>
+  connectOrCreate?: Prisma.RoomCreateOrConnectWithoutLessonsInput
+  upsert?: Prisma.RoomUpsertWithoutLessonsInput
+  connect?: Prisma.RoomWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RoomUpdateToOneWithWhereWithoutLessonsInput, Prisma.RoomUpdateWithoutLessonsInput>, Prisma.RoomUncheckedUpdateWithoutLessonsInput>
+}
+
 export type RoomCreateWithoutCenterInput = {
   name: string
   capacity: number
@@ -591,6 +612,7 @@ export type RoomCreateWithoutCenterInput = {
   deleted_at?: Date | string | null
   branch: Prisma.BranchCreateNestedOneWithoutRoomsInput
   groups?: Prisma.GroupCreateNestedManyWithoutRoomInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutRoomInput
 }
 
 export type RoomUncheckedCreateWithoutCenterInput = {
@@ -603,6 +625,7 @@ export type RoomUncheckedCreateWithoutCenterInput = {
   updated_at?: Date | string
   deleted_at?: Date | string | null
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutRoomInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutRoomInput
 }
 
 export type RoomCreateOrConnectWithoutCenterInput = {
@@ -655,6 +678,7 @@ export type RoomCreateWithoutBranchInput = {
   deleted_at?: Date | string | null
   center: Prisma.CenterCreateNestedOneWithoutRoomsInput
   groups?: Prisma.GroupCreateNestedManyWithoutRoomInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutRoomInput
 }
 
 export type RoomUncheckedCreateWithoutBranchInput = {
@@ -667,6 +691,7 @@ export type RoomUncheckedCreateWithoutBranchInput = {
   updated_at?: Date | string
   deleted_at?: Date | string | null
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutRoomInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutRoomInput
 }
 
 export type RoomCreateOrConnectWithoutBranchInput = {
@@ -704,6 +729,7 @@ export type RoomCreateWithoutGroupsInput = {
   deleted_at?: Date | string | null
   center: Prisma.CenterCreateNestedOneWithoutRoomsInput
   branch: Prisma.BranchCreateNestedOneWithoutRoomsInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutRoomInput
 }
 
 export type RoomUncheckedCreateWithoutGroupsInput = {
@@ -716,6 +742,7 @@ export type RoomUncheckedCreateWithoutGroupsInput = {
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutRoomInput
 }
 
 export type RoomCreateOrConnectWithoutGroupsInput = {
@@ -743,6 +770,7 @@ export type RoomUpdateWithoutGroupsInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   center?: Prisma.CenterUpdateOneRequiredWithoutRoomsNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutRoomsNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomUncheckedUpdateWithoutGroupsInput = {
@@ -755,6 +783,73 @@ export type RoomUncheckedUpdateWithoutGroupsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutRoomNestedInput
+}
+
+export type RoomCreateWithoutLessonsInput = {
+  name: string
+  capacity: number
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  center: Prisma.CenterCreateNestedOneWithoutRoomsInput
+  branch: Prisma.BranchCreateNestedOneWithoutRoomsInput
+  groups?: Prisma.GroupCreateNestedManyWithoutRoomInput
+}
+
+export type RoomUncheckedCreateWithoutLessonsInput = {
+  id?: number
+  center_id: number
+  branch_id: number
+  name: string
+  capacity: number
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutRoomInput
+}
+
+export type RoomCreateOrConnectWithoutLessonsInput = {
+  where: Prisma.RoomWhereUniqueInput
+  create: Prisma.XOR<Prisma.RoomCreateWithoutLessonsInput, Prisma.RoomUncheckedCreateWithoutLessonsInput>
+}
+
+export type RoomUpsertWithoutLessonsInput = {
+  update: Prisma.XOR<Prisma.RoomUpdateWithoutLessonsInput, Prisma.RoomUncheckedUpdateWithoutLessonsInput>
+  create: Prisma.XOR<Prisma.RoomCreateWithoutLessonsInput, Prisma.RoomUncheckedCreateWithoutLessonsInput>
+  where?: Prisma.RoomWhereInput
+}
+
+export type RoomUpdateToOneWithWhereWithoutLessonsInput = {
+  where?: Prisma.RoomWhereInput
+  data: Prisma.XOR<Prisma.RoomUpdateWithoutLessonsInput, Prisma.RoomUncheckedUpdateWithoutLessonsInput>
+}
+
+export type RoomUpdateWithoutLessonsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  center?: Prisma.CenterUpdateOneRequiredWithoutRoomsNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutRoomsNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutRoomNestedInput
+}
+
+export type RoomUncheckedUpdateWithoutLessonsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  branch_id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomCreateManyCenterInput = {
@@ -777,6 +872,7 @@ export type RoomUpdateWithoutCenterInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   branch?: Prisma.BranchUpdateOneRequiredWithoutRoomsNestedInput
   groups?: Prisma.GroupUpdateManyWithoutRoomNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomUncheckedUpdateWithoutCenterInput = {
@@ -789,6 +885,7 @@ export type RoomUncheckedUpdateWithoutCenterInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   groups?: Prisma.GroupUncheckedUpdateManyWithoutRoomNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomUncheckedUpdateManyWithoutCenterInput = {
@@ -822,6 +919,7 @@ export type RoomUpdateWithoutBranchInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   center?: Prisma.CenterUpdateOneRequiredWithoutRoomsNestedInput
   groups?: Prisma.GroupUpdateManyWithoutRoomNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomUncheckedUpdateWithoutBranchInput = {
@@ -834,6 +932,7 @@ export type RoomUncheckedUpdateWithoutBranchInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   groups?: Prisma.GroupUncheckedUpdateManyWithoutRoomNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutRoomNestedInput
 }
 
 export type RoomUncheckedUpdateManyWithoutBranchInput = {
@@ -854,10 +953,12 @@ export type RoomUncheckedUpdateManyWithoutBranchInput = {
 
 export type RoomCountOutputType = {
   groups: number
+  lessons: number
 }
 
 export type RoomCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   groups?: boolean | RoomCountOutputTypeCountGroupsArgs
+  lessons?: boolean | RoomCountOutputTypeCountLessonsArgs
 }
 
 /**
@@ -877,6 +978,13 @@ export type RoomCountOutputTypeCountGroupsArgs<ExtArgs extends runtime.Types.Ext
   where?: Prisma.GroupWhereInput
 }
 
+/**
+ * RoomCountOutputType without action
+ */
+export type RoomCountOutputTypeCountLessonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LessonWhereInput
+}
+
 
 export type RoomSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -891,6 +999,7 @@ export type RoomSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   groups?: boolean | Prisma.Room$groupsArgs<ExtArgs>
+  lessons?: boolean | Prisma.Room$lessonsArgs<ExtArgs>
   _count?: boolean | Prisma.RoomCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["room"]>
 
@@ -939,6 +1048,7 @@ export type RoomInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   center?: boolean | Prisma.CenterDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   groups?: boolean | Prisma.Room$groupsArgs<ExtArgs>
+  lessons?: boolean | Prisma.Room$lessonsArgs<ExtArgs>
   _count?: boolean | Prisma.RoomCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RoomIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -956,6 +1066,7 @@ export type $RoomPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     center: Prisma.$CenterPayload<ExtArgs>
     branch: Prisma.$BranchPayload<ExtArgs>
     groups: Prisma.$GroupPayload<ExtArgs>[]
+    lessons: Prisma.$LessonPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1364,6 +1475,7 @@ export interface Prisma__RoomClient<T, Null = never, ExtArgs extends runtime.Typ
   center<T extends Prisma.CenterDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CenterDefaultArgs<ExtArgs>>): Prisma.Prisma__CenterClient<runtime.Types.Result.GetResult<Prisma.$CenterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   groups<T extends Prisma.Room$groupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Room$groupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  lessons<T extends Prisma.Room$lessonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Room$lessonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1824,6 +1936,30 @@ export type Room$groupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.GroupScalarFieldEnum | Prisma.GroupScalarFieldEnum[]
+}
+
+/**
+ * Room.lessons
+ */
+export type Room$lessonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Lesson
+   */
+  select?: Prisma.LessonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Lesson
+   */
+  omit?: Prisma.LessonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LessonInclude<ExtArgs> | null
+  where?: Prisma.LessonWhereInput
+  orderBy?: Prisma.LessonOrderByWithRelationInput | Prisma.LessonOrderByWithRelationInput[]
+  cursor?: Prisma.LessonWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LessonScalarFieldEnum | Prisma.LessonScalarFieldEnum[]
 }
 
 /**

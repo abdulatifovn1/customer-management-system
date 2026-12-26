@@ -258,6 +258,9 @@ export type CenterWhereInput = {
   studentGroups?: Prisma.StudentGroupListRelationFilter
   adminProfiles?: Prisma.AdminProfileListRelationFilter
   users?: Prisma.UserListRelationFilter
+  lessons?: Prisma.LessonListRelationFilter
+  attendances?: Prisma.AttendanceListRelationFilter
+  groupActivityLogs?: Prisma.GroupActivityLogListRelationFilter
 }
 
 export type CenterOrderByWithRelationInput = {
@@ -280,6 +283,9 @@ export type CenterOrderByWithRelationInput = {
   studentGroups?: Prisma.StudentGroupOrderByRelationAggregateInput
   adminProfiles?: Prisma.AdminProfileOrderByRelationAggregateInput
   users?: Prisma.UserOrderByRelationAggregateInput
+  lessons?: Prisma.LessonOrderByRelationAggregateInput
+  attendances?: Prisma.AttendanceOrderByRelationAggregateInput
+  groupActivityLogs?: Prisma.GroupActivityLogOrderByRelationAggregateInput
 }
 
 export type CenterWhereUniqueInput = Prisma.AtLeast<{
@@ -305,6 +311,9 @@ export type CenterWhereUniqueInput = Prisma.AtLeast<{
   studentGroups?: Prisma.StudentGroupListRelationFilter
   adminProfiles?: Prisma.AdminProfileListRelationFilter
   users?: Prisma.UserListRelationFilter
+  lessons?: Prisma.LessonListRelationFilter
+  attendances?: Prisma.AttendanceListRelationFilter
+  groupActivityLogs?: Prisma.GroupActivityLogListRelationFilter
 }, "id" | "name">
 
 export type CenterOrderByWithAggregationInput = {
@@ -358,6 +367,9 @@ export type CenterCreateInput = {
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
   users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUncheckedCreateInput = {
@@ -380,6 +392,9 @@ export type CenterUncheckedCreateInput = {
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUpdateInput = {
@@ -401,6 +416,9 @@ export type CenterUpdateInput = {
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterUncheckedUpdateInput = {
@@ -423,6 +441,9 @@ export type CenterUncheckedUpdateInput = {
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterCreateManyInput = {
@@ -686,6 +707,48 @@ export type CenterUpdateOneRequiredWithoutStudentGroupsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CenterUpdateToOneWithWhereWithoutStudentGroupsInput, Prisma.CenterUpdateWithoutStudentGroupsInput>, Prisma.CenterUncheckedUpdateWithoutStudentGroupsInput>
 }
 
+export type CenterCreateNestedOneWithoutLessonsInput = {
+  create?: Prisma.XOR<Prisma.CenterCreateWithoutLessonsInput, Prisma.CenterUncheckedCreateWithoutLessonsInput>
+  connectOrCreate?: Prisma.CenterCreateOrConnectWithoutLessonsInput
+  connect?: Prisma.CenterWhereUniqueInput
+}
+
+export type CenterUpdateOneRequiredWithoutLessonsNestedInput = {
+  create?: Prisma.XOR<Prisma.CenterCreateWithoutLessonsInput, Prisma.CenterUncheckedCreateWithoutLessonsInput>
+  connectOrCreate?: Prisma.CenterCreateOrConnectWithoutLessonsInput
+  upsert?: Prisma.CenterUpsertWithoutLessonsInput
+  connect?: Prisma.CenterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CenterUpdateToOneWithWhereWithoutLessonsInput, Prisma.CenterUpdateWithoutLessonsInput>, Prisma.CenterUncheckedUpdateWithoutLessonsInput>
+}
+
+export type CenterCreateNestedOneWithoutAttendancesInput = {
+  create?: Prisma.XOR<Prisma.CenterCreateWithoutAttendancesInput, Prisma.CenterUncheckedCreateWithoutAttendancesInput>
+  connectOrCreate?: Prisma.CenterCreateOrConnectWithoutAttendancesInput
+  connect?: Prisma.CenterWhereUniqueInput
+}
+
+export type CenterUpdateOneRequiredWithoutAttendancesNestedInput = {
+  create?: Prisma.XOR<Prisma.CenterCreateWithoutAttendancesInput, Prisma.CenterUncheckedCreateWithoutAttendancesInput>
+  connectOrCreate?: Prisma.CenterCreateOrConnectWithoutAttendancesInput
+  upsert?: Prisma.CenterUpsertWithoutAttendancesInput
+  connect?: Prisma.CenterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CenterUpdateToOneWithWhereWithoutAttendancesInput, Prisma.CenterUpdateWithoutAttendancesInput>, Prisma.CenterUncheckedUpdateWithoutAttendancesInput>
+}
+
+export type CenterCreateNestedOneWithoutGroupActivityLogsInput = {
+  create?: Prisma.XOR<Prisma.CenterCreateWithoutGroupActivityLogsInput, Prisma.CenterUncheckedCreateWithoutGroupActivityLogsInput>
+  connectOrCreate?: Prisma.CenterCreateOrConnectWithoutGroupActivityLogsInput
+  connect?: Prisma.CenterWhereUniqueInput
+}
+
+export type CenterUpdateOneRequiredWithoutGroupActivityLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.CenterCreateWithoutGroupActivityLogsInput, Prisma.CenterUncheckedCreateWithoutGroupActivityLogsInput>
+  connectOrCreate?: Prisma.CenterCreateOrConnectWithoutGroupActivityLogsInput
+  upsert?: Prisma.CenterUpsertWithoutGroupActivityLogsInput
+  connect?: Prisma.CenterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CenterUpdateToOneWithWhereWithoutGroupActivityLogsInput, Prisma.CenterUpdateWithoutGroupActivityLogsInput>, Prisma.CenterUncheckedUpdateWithoutGroupActivityLogsInput>
+}
+
 export type CenterCreateWithoutBranchesInput = {
   name: string
   description?: string | null
@@ -704,6 +767,9 @@ export type CenterCreateWithoutBranchesInput = {
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
   users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUncheckedCreateWithoutBranchesInput = {
@@ -725,6 +791,9 @@ export type CenterUncheckedCreateWithoutBranchesInput = {
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CenterCreateOrConnectWithoutBranchesInput = {
@@ -761,6 +830,9 @@ export type CenterUpdateWithoutBranchesInput = {
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterUncheckedUpdateWithoutBranchesInput = {
@@ -782,6 +854,9 @@ export type CenterUncheckedUpdateWithoutBranchesInput = {
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterCreateWithoutUsersInput = {
@@ -802,6 +877,9 @@ export type CenterCreateWithoutUsersInput = {
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutCenterInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUncheckedCreateWithoutUsersInput = {
@@ -823,6 +901,9 @@ export type CenterUncheckedCreateWithoutUsersInput = {
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutCenterInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CenterCreateOrConnectWithoutUsersInput = {
@@ -859,6 +940,9 @@ export type CenterUpdateWithoutUsersInput = {
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutCenterNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterUncheckedUpdateWithoutUsersInput = {
@@ -880,6 +964,9 @@ export type CenterUncheckedUpdateWithoutUsersInput = {
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutCenterNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterCreateWithoutAdminProfilesInput = {
@@ -900,6 +987,9 @@ export type CenterCreateWithoutAdminProfilesInput = {
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutCenterInput
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
   users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUncheckedCreateWithoutAdminProfilesInput = {
@@ -921,6 +1011,9 @@ export type CenterUncheckedCreateWithoutAdminProfilesInput = {
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutCenterInput
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CenterCreateOrConnectWithoutAdminProfilesInput = {
@@ -957,6 +1050,9 @@ export type CenterUpdateWithoutAdminProfilesInput = {
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutCenterNestedInput
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterUncheckedUpdateWithoutAdminProfilesInput = {
@@ -978,6 +1074,9 @@ export type CenterUncheckedUpdateWithoutAdminProfilesInput = {
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutCenterNestedInput
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterCreateWithoutRoomsInput = {
@@ -998,6 +1097,9 @@ export type CenterCreateWithoutRoomsInput = {
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
   users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUncheckedCreateWithoutRoomsInput = {
@@ -1019,6 +1121,9 @@ export type CenterUncheckedCreateWithoutRoomsInput = {
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CenterCreateOrConnectWithoutRoomsInput = {
@@ -1055,6 +1160,9 @@ export type CenterUpdateWithoutRoomsInput = {
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterUncheckedUpdateWithoutRoomsInput = {
@@ -1076,6 +1184,9 @@ export type CenterUncheckedUpdateWithoutRoomsInput = {
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterCreateWithoutCoursesInput = {
@@ -1096,6 +1207,9 @@ export type CenterCreateWithoutCoursesInput = {
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
   users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUncheckedCreateWithoutCoursesInput = {
@@ -1117,6 +1231,9 @@ export type CenterUncheckedCreateWithoutCoursesInput = {
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CenterCreateOrConnectWithoutCoursesInput = {
@@ -1153,6 +1270,9 @@ export type CenterUpdateWithoutCoursesInput = {
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterUncheckedUpdateWithoutCoursesInput = {
@@ -1174,6 +1294,9 @@ export type CenterUncheckedUpdateWithoutCoursesInput = {
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterCreateWithoutTeacherProfilesInput = {
@@ -1194,6 +1317,9 @@ export type CenterCreateWithoutTeacherProfilesInput = {
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
   users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUncheckedCreateWithoutTeacherProfilesInput = {
@@ -1215,6 +1341,9 @@ export type CenterUncheckedCreateWithoutTeacherProfilesInput = {
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CenterCreateOrConnectWithoutTeacherProfilesInput = {
@@ -1251,6 +1380,9 @@ export type CenterUpdateWithoutTeacherProfilesInput = {
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterUncheckedUpdateWithoutTeacherProfilesInput = {
@@ -1272,6 +1404,9 @@ export type CenterUncheckedUpdateWithoutTeacherProfilesInput = {
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterCreateWithoutTeacherGroupsInput = {
@@ -1292,6 +1427,9 @@ export type CenterCreateWithoutTeacherGroupsInput = {
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
   users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUncheckedCreateWithoutTeacherGroupsInput = {
@@ -1313,6 +1451,9 @@ export type CenterUncheckedCreateWithoutTeacherGroupsInput = {
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CenterCreateOrConnectWithoutTeacherGroupsInput = {
@@ -1349,6 +1490,9 @@ export type CenterUpdateWithoutTeacherGroupsInput = {
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterUncheckedUpdateWithoutTeacherGroupsInput = {
@@ -1370,6 +1514,9 @@ export type CenterUncheckedUpdateWithoutTeacherGroupsInput = {
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterCreateWithoutGroupsInput = {
@@ -1390,6 +1537,9 @@ export type CenterCreateWithoutGroupsInput = {
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
   users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUncheckedCreateWithoutGroupsInput = {
@@ -1411,6 +1561,9 @@ export type CenterUncheckedCreateWithoutGroupsInput = {
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CenterCreateOrConnectWithoutGroupsInput = {
@@ -1447,6 +1600,9 @@ export type CenterUpdateWithoutGroupsInput = {
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterUncheckedUpdateWithoutGroupsInput = {
@@ -1468,6 +1624,9 @@ export type CenterUncheckedUpdateWithoutGroupsInput = {
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterCreateWithoutStudentProfilesInput = {
@@ -1488,6 +1647,9 @@ export type CenterCreateWithoutStudentProfilesInput = {
   studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
   users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUncheckedCreateWithoutStudentProfilesInput = {
@@ -1509,6 +1671,9 @@ export type CenterUncheckedCreateWithoutStudentProfilesInput = {
   studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CenterCreateOrConnectWithoutStudentProfilesInput = {
@@ -1545,6 +1710,9 @@ export type CenterUpdateWithoutStudentProfilesInput = {
   studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterUncheckedUpdateWithoutStudentProfilesInput = {
@@ -1566,6 +1734,9 @@ export type CenterUncheckedUpdateWithoutStudentProfilesInput = {
   studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterCreateWithoutStudentGroupsInput = {
@@ -1586,6 +1757,9 @@ export type CenterCreateWithoutStudentGroupsInput = {
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
   users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
 }
 
 export type CenterUncheckedCreateWithoutStudentGroupsInput = {
@@ -1607,6 +1781,9 @@ export type CenterUncheckedCreateWithoutStudentGroupsInput = {
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutCenterInput
   adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CenterCreateOrConnectWithoutStudentGroupsInput = {
@@ -1643,6 +1820,9 @@ export type CenterUpdateWithoutStudentGroupsInput = {
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
 }
 
 export type CenterUncheckedUpdateWithoutStudentGroupsInput = {
@@ -1664,6 +1844,339 @@ export type CenterUncheckedUpdateWithoutStudentGroupsInput = {
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutCenterNestedInput
   adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
+}
+
+export type CenterCreateWithoutLessonsInput = {
+  name: string
+  description?: string | null
+  logo?: string | null
+  phone?: string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  branches?: Prisma.BranchCreateNestedManyWithoutCenterInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutCenterInput
+  courses?: Prisma.CourseCreateNestedManyWithoutCenterInput
+  teacherProfiles?: Prisma.TeacherProfileCreateNestedManyWithoutCenterInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutCenterInput
+  groups?: Prisma.GroupCreateNestedManyWithoutCenterInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutCenterInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
+  users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
+}
+
+export type CenterUncheckedCreateWithoutLessonsInput = {
+  id?: number
+  name: string
+  description?: string | null
+  logo?: string | null
+  phone?: string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutCenterInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutCenterInput
+  courses?: Prisma.CourseUncheckedCreateNestedManyWithoutCenterInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutCenterInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutCenterInput
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutCenterInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutCenterInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
+}
+
+export type CenterCreateOrConnectWithoutLessonsInput = {
+  where: Prisma.CenterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CenterCreateWithoutLessonsInput, Prisma.CenterUncheckedCreateWithoutLessonsInput>
+}
+
+export type CenterUpsertWithoutLessonsInput = {
+  update: Prisma.XOR<Prisma.CenterUpdateWithoutLessonsInput, Prisma.CenterUncheckedUpdateWithoutLessonsInput>
+  create: Prisma.XOR<Prisma.CenterCreateWithoutLessonsInput, Prisma.CenterUncheckedCreateWithoutLessonsInput>
+  where?: Prisma.CenterWhereInput
+}
+
+export type CenterUpdateToOneWithWhereWithoutLessonsInput = {
+  where?: Prisma.CenterWhereInput
+  data: Prisma.XOR<Prisma.CenterUpdateWithoutLessonsInput, Prisma.CenterUncheckedUpdateWithoutLessonsInput>
+}
+
+export type CenterUpdateWithoutLessonsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branches?: Prisma.BranchUpdateManyWithoutCenterNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutCenterNestedInput
+  courses?: Prisma.CourseUpdateManyWithoutCenterNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUpdateManyWithoutCenterNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutCenterNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutCenterNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutCenterNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
+  users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
+}
+
+export type CenterUncheckedUpdateWithoutLessonsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutCenterNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutCenterNestedInput
+  courses?: Prisma.CourseUncheckedUpdateManyWithoutCenterNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedUpdateManyWithoutCenterNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutCenterNestedInput
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutCenterNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutCenterNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
+}
+
+export type CenterCreateWithoutAttendancesInput = {
+  name: string
+  description?: string | null
+  logo?: string | null
+  phone?: string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  branches?: Prisma.BranchCreateNestedManyWithoutCenterInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutCenterInput
+  courses?: Prisma.CourseCreateNestedManyWithoutCenterInput
+  teacherProfiles?: Prisma.TeacherProfileCreateNestedManyWithoutCenterInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutCenterInput
+  groups?: Prisma.GroupCreateNestedManyWithoutCenterInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutCenterInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
+  users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogCreateNestedManyWithoutCenterInput
+}
+
+export type CenterUncheckedCreateWithoutAttendancesInput = {
+  id?: number
+  name: string
+  description?: string | null
+  logo?: string | null
+  phone?: string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutCenterInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutCenterInput
+  courses?: Prisma.CourseUncheckedCreateNestedManyWithoutCenterInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutCenterInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutCenterInput
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutCenterInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutCenterInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedCreateNestedManyWithoutCenterInput
+}
+
+export type CenterCreateOrConnectWithoutAttendancesInput = {
+  where: Prisma.CenterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CenterCreateWithoutAttendancesInput, Prisma.CenterUncheckedCreateWithoutAttendancesInput>
+}
+
+export type CenterUpsertWithoutAttendancesInput = {
+  update: Prisma.XOR<Prisma.CenterUpdateWithoutAttendancesInput, Prisma.CenterUncheckedUpdateWithoutAttendancesInput>
+  create: Prisma.XOR<Prisma.CenterCreateWithoutAttendancesInput, Prisma.CenterUncheckedCreateWithoutAttendancesInput>
+  where?: Prisma.CenterWhereInput
+}
+
+export type CenterUpdateToOneWithWhereWithoutAttendancesInput = {
+  where?: Prisma.CenterWhereInput
+  data: Prisma.XOR<Prisma.CenterUpdateWithoutAttendancesInput, Prisma.CenterUncheckedUpdateWithoutAttendancesInput>
+}
+
+export type CenterUpdateWithoutAttendancesInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branches?: Prisma.BranchUpdateManyWithoutCenterNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutCenterNestedInput
+  courses?: Prisma.CourseUpdateManyWithoutCenterNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUpdateManyWithoutCenterNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutCenterNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutCenterNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutCenterNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
+  users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUpdateManyWithoutCenterNestedInput
+}
+
+export type CenterUncheckedUpdateWithoutAttendancesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutCenterNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutCenterNestedInput
+  courses?: Prisma.CourseUncheckedUpdateManyWithoutCenterNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedUpdateManyWithoutCenterNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutCenterNestedInput
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutCenterNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutCenterNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  groupActivityLogs?: Prisma.GroupActivityLogUncheckedUpdateManyWithoutCenterNestedInput
+}
+
+export type CenterCreateWithoutGroupActivityLogsInput = {
+  name: string
+  description?: string | null
+  logo?: string | null
+  phone?: string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  branches?: Prisma.BranchCreateNestedManyWithoutCenterInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutCenterInput
+  courses?: Prisma.CourseCreateNestedManyWithoutCenterInput
+  teacherProfiles?: Prisma.TeacherProfileCreateNestedManyWithoutCenterInput
+  teacherGroups?: Prisma.TeacherGroupCreateNestedManyWithoutCenterInput
+  groups?: Prisma.GroupCreateNestedManyWithoutCenterInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutCenterInput
+  studentGroups?: Prisma.StudentGroupCreateNestedManyWithoutCenterInput
+  adminProfiles?: Prisma.AdminProfileCreateNestedManyWithoutCenterInput
+  users?: Prisma.UserCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutCenterInput
+}
+
+export type CenterUncheckedCreateWithoutGroupActivityLogsInput = {
+  id?: number
+  name: string
+  description?: string | null
+  logo?: string | null
+  phone?: string | null
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutCenterInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutCenterInput
+  courses?: Prisma.CourseUncheckedCreateNestedManyWithoutCenterInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutCenterInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedCreateNestedManyWithoutCenterInput
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutCenterInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutCenterInput
+  studentGroups?: Prisma.StudentGroupUncheckedCreateNestedManyWithoutCenterInput
+  adminProfiles?: Prisma.AdminProfileUncheckedCreateNestedManyWithoutCenterInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutCenterInput
+  lessons?: Prisma.LessonUncheckedCreateNestedManyWithoutCenterInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutCenterInput
+}
+
+export type CenterCreateOrConnectWithoutGroupActivityLogsInput = {
+  where: Prisma.CenterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CenterCreateWithoutGroupActivityLogsInput, Prisma.CenterUncheckedCreateWithoutGroupActivityLogsInput>
+}
+
+export type CenterUpsertWithoutGroupActivityLogsInput = {
+  update: Prisma.XOR<Prisma.CenterUpdateWithoutGroupActivityLogsInput, Prisma.CenterUncheckedUpdateWithoutGroupActivityLogsInput>
+  create: Prisma.XOR<Prisma.CenterCreateWithoutGroupActivityLogsInput, Prisma.CenterUncheckedCreateWithoutGroupActivityLogsInput>
+  where?: Prisma.CenterWhereInput
+}
+
+export type CenterUpdateToOneWithWhereWithoutGroupActivityLogsInput = {
+  where?: Prisma.CenterWhereInput
+  data: Prisma.XOR<Prisma.CenterUpdateWithoutGroupActivityLogsInput, Prisma.CenterUncheckedUpdateWithoutGroupActivityLogsInput>
+}
+
+export type CenterUpdateWithoutGroupActivityLogsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branches?: Prisma.BranchUpdateManyWithoutCenterNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutCenterNestedInput
+  courses?: Prisma.CourseUpdateManyWithoutCenterNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUpdateManyWithoutCenterNestedInput
+  teacherGroups?: Prisma.TeacherGroupUpdateManyWithoutCenterNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutCenterNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutCenterNestedInput
+  studentGroups?: Prisma.StudentGroupUpdateManyWithoutCenterNestedInput
+  adminProfiles?: Prisma.AdminProfileUpdateManyWithoutCenterNestedInput
+  users?: Prisma.UserUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutCenterNestedInput
+}
+
+export type CenterUncheckedUpdateWithoutGroupActivityLogsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutCenterNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutCenterNestedInput
+  courses?: Prisma.CourseUncheckedUpdateManyWithoutCenterNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedUpdateManyWithoutCenterNestedInput
+  teacherGroups?: Prisma.TeacherGroupUncheckedUpdateManyWithoutCenterNestedInput
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutCenterNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutCenterNestedInput
+  studentGroups?: Prisma.StudentGroupUncheckedUpdateManyWithoutCenterNestedInput
+  adminProfiles?: Prisma.AdminProfileUncheckedUpdateManyWithoutCenterNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutCenterNestedInput
+  lessons?: Prisma.LessonUncheckedUpdateManyWithoutCenterNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 
@@ -1682,6 +2195,9 @@ export type CenterCountOutputType = {
   studentGroups: number
   adminProfiles: number
   users: number
+  lessons: number
+  attendances: number
+  groupActivityLogs: number
 }
 
 export type CenterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1695,6 +2211,9 @@ export type CenterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   studentGroups?: boolean | CenterCountOutputTypeCountStudentGroupsArgs
   adminProfiles?: boolean | CenterCountOutputTypeCountAdminProfilesArgs
   users?: boolean | CenterCountOutputTypeCountUsersArgs
+  lessons?: boolean | CenterCountOutputTypeCountLessonsArgs
+  attendances?: boolean | CenterCountOutputTypeCountAttendancesArgs
+  groupActivityLogs?: boolean | CenterCountOutputTypeCountGroupActivityLogsArgs
 }
 
 /**
@@ -1777,6 +2296,27 @@ export type CenterCountOutputTypeCountUsersArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.UserWhereInput
 }
 
+/**
+ * CenterCountOutputType without action
+ */
+export type CenterCountOutputTypeCountLessonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LessonWhereInput
+}
+
+/**
+ * CenterCountOutputType without action
+ */
+export type CenterCountOutputTypeCountAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AttendanceWhereInput
+}
+
+/**
+ * CenterCountOutputType without action
+ */
+export type CenterCountOutputTypeCountGroupActivityLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupActivityLogWhereInput
+}
+
 
 export type CenterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1798,6 +2338,9 @@ export type CenterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   studentGroups?: boolean | Prisma.Center$studentGroupsArgs<ExtArgs>
   adminProfiles?: boolean | Prisma.Center$adminProfilesArgs<ExtArgs>
   users?: boolean | Prisma.Center$usersArgs<ExtArgs>
+  lessons?: boolean | Prisma.Center$lessonsArgs<ExtArgs>
+  attendances?: boolean | Prisma.Center$attendancesArgs<ExtArgs>
+  groupActivityLogs?: boolean | Prisma.Center$groupActivityLogsArgs<ExtArgs>
   _count?: boolean | Prisma.CenterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["center"]>
 
@@ -1849,6 +2392,9 @@ export type CenterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   studentGroups?: boolean | Prisma.Center$studentGroupsArgs<ExtArgs>
   adminProfiles?: boolean | Prisma.Center$adminProfilesArgs<ExtArgs>
   users?: boolean | Prisma.Center$usersArgs<ExtArgs>
+  lessons?: boolean | Prisma.Center$lessonsArgs<ExtArgs>
+  attendances?: boolean | Prisma.Center$attendancesArgs<ExtArgs>
+  groupActivityLogs?: boolean | Prisma.Center$groupActivityLogsArgs<ExtArgs>
   _count?: boolean | Prisma.CenterCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CenterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1867,6 +2413,9 @@ export type $CenterPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     studentGroups: Prisma.$StudentGroupPayload<ExtArgs>[]
     adminProfiles: Prisma.$AdminProfilePayload<ExtArgs>[]
     users: Prisma.$UserPayload<ExtArgs>[]
+    lessons: Prisma.$LessonPayload<ExtArgs>[]
+    attendances: Prisma.$AttendancePayload<ExtArgs>[]
+    groupActivityLogs: Prisma.$GroupActivityLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2282,6 +2831,9 @@ export interface Prisma__CenterClient<T, Null = never, ExtArgs extends runtime.T
   studentGroups<T extends Prisma.Center$studentGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Center$studentGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   adminProfiles<T extends Prisma.Center$adminProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Center$adminProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   users<T extends Prisma.Center$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Center$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  lessons<T extends Prisma.Center$lessonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Center$lessonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  attendances<T extends Prisma.Center$attendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Center$attendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  groupActivityLogs<T extends Prisma.Center$groupActivityLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Center$groupActivityLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupActivityLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2950,6 +3502,78 @@ export type Center$usersArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
+}
+
+/**
+ * Center.lessons
+ */
+export type Center$lessonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Lesson
+   */
+  select?: Prisma.LessonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Lesson
+   */
+  omit?: Prisma.LessonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LessonInclude<ExtArgs> | null
+  where?: Prisma.LessonWhereInput
+  orderBy?: Prisma.LessonOrderByWithRelationInput | Prisma.LessonOrderByWithRelationInput[]
+  cursor?: Prisma.LessonWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LessonScalarFieldEnum | Prisma.LessonScalarFieldEnum[]
+}
+
+/**
+ * Center.attendances
+ */
+export type Center$attendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Attendance
+   */
+  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Attendance
+   */
+  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  where?: Prisma.AttendanceWhereInput
+  orderBy?: Prisma.AttendanceOrderByWithRelationInput | Prisma.AttendanceOrderByWithRelationInput[]
+  cursor?: Prisma.AttendanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AttendanceScalarFieldEnum | Prisma.AttendanceScalarFieldEnum[]
+}
+
+/**
+ * Center.groupActivityLogs
+ */
+export type Center$groupActivityLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupActivityLog
+   */
+  select?: Prisma.GroupActivityLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupActivityLog
+   */
+  omit?: Prisma.GroupActivityLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupActivityLogInclude<ExtArgs> | null
+  where?: Prisma.GroupActivityLogWhereInput
+  orderBy?: Prisma.GroupActivityLogOrderByWithRelationInput | Prisma.GroupActivityLogOrderByWithRelationInput[]
+  cursor?: Prisma.GroupActivityLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupActivityLogScalarFieldEnum | Prisma.GroupActivityLogScalarFieldEnum[]
 }
 
 /**

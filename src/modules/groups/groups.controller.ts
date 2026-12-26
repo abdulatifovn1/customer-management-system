@@ -7,6 +7,9 @@ import { GroupsService } from './groups.service.js';
 import { CreateGroupDto } from './dto/create-group.dto.js';
 import { UpdateGroupDto } from './dto/update-group.dto.js';
 import { AssignTeacherDto } from './dto/assign-teacher.dto.js';
+import { EnrollStudentDto } from './dto/enroll-student.dto.js';
+import { FreezeStudentDto } from './dto/freeze-student.dto.js';
+import { RemoveStudentDto } from './dto/remove-student.dto.js';
 
 @ApiTags('Groups')
 @ApiBearerAuth()
@@ -38,17 +41,6 @@ export class GroupsController {
         return this.groupsService.getAllGroups(user)
     }
 
-    @Post(':groupId/assign-teacher')
-    @Roles(Role.center_owner, Role.branch_admin, Role.admin)
-    @ApiOperation({ summary: 'Allowed roles✅: center_owner, branch_admin, admin' })
-    async assignTeacher(
-        @CurrentUser() user: ActiveUserData,
-        @Param('groupId', ParseIntPipe) groupId: number,
-        @Body() payload: AssignTeacherDto,
-    ) {
-        return this.groupsService.assignTeacher(user, groupId, payload)
-    }
-
     @Get(':groupId')
     @Roles(Role.center_owner, Role.branch_admin, Role.admin, Role.teacher, Role.student)
     @ApiOperation({ summary: 'Allowed roles✅: center_owner, branch_admin, admin, teacher, student' })
@@ -57,6 +49,16 @@ export class GroupsController {
         @Param('groupId', ParseIntPipe) groupId: number,
     ) {
         return this.groupsService.getOneGroup(user, groupId)
+    }
+    
+    @Get(':groupId/history')
+    @Roles(Role.center_owner, Role.branch_admin, Role.admin, Role.teacher)
+    @ApiOperation({ summary: 'Allowed roles✅: center_owner, branch_admin, admin, teacher' })
+    async getGroupHistory(
+        @CurrentUser() user: ActiveUserData,
+        @Param('groupId', ParseIntPipe) groupId: number,
+    ) {
+        return this.groupsService.getGroupHistory(user, groupId)
     }
 
     @Patch(':groupId')
@@ -68,6 +70,52 @@ export class GroupsController {
         @Body() payload: UpdateGroupDto,
     ) {
         return this.groupsService.updateGroup(user, groupId, payload)
+    }
+
+    @Post(':groupId/assign-teacher')
+    @Roles(Role.center_owner, Role.branch_admin, Role.admin)
+    @ApiOperation({ summary: 'Allowed roles✅: center_owner, branch_admin, admin' })
+    async assignTeacher(
+        @CurrentUser() user: ActiveUserData,
+        @Param('groupId', ParseIntPipe) groupId: number,
+        @Body() payload: AssignTeacherDto,
+    ) {
+        return this.groupsService.assignTeacher(user, groupId, payload)
+    }
+
+    @Post(':groupId/enroll-student')
+    @Roles(Role.center_owner, Role.branch_admin, Role.admin)
+    @ApiOperation({ summary: 'Allowed roles✅: center_owner, branch_admin, admin' })
+    async enrollStudent(
+        @CurrentUser() user: ActiveUserData,
+        @Param('groupId', ParseIntPipe) groupId: number,
+        @Body() payload: EnrollStudentDto,
+    ) {
+        return this.groupsService.enrollStudent(user, groupId, payload)
+    }
+
+    @Patch(':groupId/freeze-student/:studentId')
+    @Roles(Role.center_owner, Role.branch_admin, Role.admin)
+    @ApiOperation({ summary: 'Allowed roles✅: center_owner, branch_admin, admin' })
+    async freezeStudent(
+        @CurrentUser() user: ActiveUserData,
+        @Param('groupId', ParseIntPipe) groupId: number,
+        @Param('studentId', ParseIntPipe) studentId: number,
+        @Body() payload: FreezeStudentDto,
+    ) {
+        return this.groupsService.freezeStudent(user, groupId, studentId, payload)
+    }
+
+    @Patch(':groupId/remove-student/:studentId')
+    @Roles(Role.center_owner, Role.branch_admin, Role.admin)
+    @ApiOperation({ summary: 'Allowed roles✅: center_owner, branch_admin, admin' })
+    async removeStudent(
+        @CurrentUser() user: ActiveUserData,
+        @Param('groupId', ParseIntPipe) groupId: number,
+        @Param('studentId', ParseIntPipe) studentId: number,
+        @Body() payload: RemoveStudentDto,
+    ) {
+        return this.groupsService.removeStudent(user, groupId, studentId, payload)
     }
 
     @Delete(':groupId/unassign-teacher/:teacherId')

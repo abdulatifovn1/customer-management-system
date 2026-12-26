@@ -61,7 +61,10 @@ export const ModelName = {
   TeacherGroup: 'TeacherGroup',
   Group: 'Group',
   StudentProfile: 'StudentProfile',
-  StudentGroup: 'StudentGroup'
+  StudentGroup: 'StudentGroup',
+  Lesson: 'Lesson',
+  Attendance: 'Attendance',
+  GroupActivityLog: 'GroupActivityLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -283,12 +286,71 @@ export const StudentGroupScalarFieldEnum = {
 export type StudentGroupScalarFieldEnum = (typeof StudentGroupScalarFieldEnum)[keyof typeof StudentGroupScalarFieldEnum]
 
 
+export const LessonScalarFieldEnum = {
+  id: 'id',
+  center_id: 'center_id',
+  branch_id: 'branch_id',
+  group_id: 'group_id',
+  room_id: 'room_id',
+  teacher_id: 'teacher_id',
+  lesson_date: 'lesson_date',
+  start_time: 'start_time',
+  duration_min: 'duration_min',
+  topic: 'topic',
+  note: 'note',
+  status: 'status',
+  deleted_at: 'deleted_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type LessonScalarFieldEnum = (typeof LessonScalarFieldEnum)[keyof typeof LessonScalarFieldEnum]
+
+
+export const AttendanceScalarFieldEnum = {
+  id: 'id',
+  center_id: 'center_id',
+  branch_id: 'branch_id',
+  lesson_id: 'lesson_id',
+  student_id: 'student_id',
+  status: 'status',
+  note: 'note',
+  marked_by: 'marked_by',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
+
+
+export const GroupActivityLogScalarFieldEnum = {
+  id: 'id',
+  center_id: 'center_id',
+  branch_id: 'branch_id',
+  group_id: 'group_id',
+  user_id: 'user_id',
+  action: 'action',
+  meta: 'meta',
+  created_at: 'created_at'
+} as const
+
+export type GroupActivityLogScalarFieldEnum = (typeof GroupActivityLogScalarFieldEnum)[keyof typeof GroupActivityLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -305,4 +367,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

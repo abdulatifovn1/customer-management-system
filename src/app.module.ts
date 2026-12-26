@@ -16,6 +16,7 @@ import { RoomsModule } from './modules/rooms/rooms.module.js';
 import { CoursesModule } from './modules/courses/courses.module.js';
 import { TeachersModule } from './modules/teachers/teachers.module.js';
 import { GroupsModule } from './modules/groups/groups.module.js';
+import { StudentsModule } from './modules/students/students.module.js';
 
 
 @Module({
@@ -30,6 +31,7 @@ import { GroupsModule } from './modules/groups/groups.module.js';
     RoomsModule,
     CoursesModule,
     TeachersModule,
+    StudentsModule,
     GroupsModule,
   ],
   providers: [
